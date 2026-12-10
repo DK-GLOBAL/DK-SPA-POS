@@ -43,6 +43,7 @@ const rlClear = s => kdel('rl:' + s.key);
 /* ---------- misc ---------- */
 async function mail(to, subject, html) { const k = process.env.RESEND_API_KEY; if (!k || !to) return; try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k }, body: JSON.stringify({ from: process.env.MAIL_FROM || 'DK SPA POS <onboarding@resend.dev>', to: [to], subject, html }) }); } catch (e) { } }
 const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const otpMail = (name, otp) => `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #eee;border-radius:10px;overflow:hidden"><div style="background:#0b0b0b;padding:16px 20px"><b style="color:#fff;font-size:18px">DK <span style="color:#e8731c">SPA POS</span></b></div><div style="padding:20px"><p>Hello ${E(name)},</p><p>Use this code to reset your password. It expires in 10 minutes.</p><p style="font-size:30px;letter-spacing:6px;font-weight:bold">${otp}</p><p style="color:#666;font-size:13px">If you did not request this, ignore this email and tell your manager.</p></div><div style="background:#f6f6f6;padding:12px 20px;color:#888;font-size:12px">Powered by DK Global Tech · dkglobaltech.co.ke</div></div>`;
 async function audit(tid, e, a) { try { const k = 'aud:' + (tid || 'master'), o = (await kget(k)) || { l: [] }; o.l.unshift({ t: new Date().toISOString(), e, a }); o.l.length = Math.min(o.l.length, 100); await kput(k, o); } catch (x) { } }
 const strip = d => { (d.users || []).forEach(u => { delete u.pw; }); (d.reqs || []).forEach(r => { delete r.pw; }); return d; };
 const WA = ['sales', 'bookings', 'clients', 'expenses', 'products', 'tasks', 'closes', 'log', 'seq', 'otps'];
@@ -159,7 +160,7 @@ A.signup = async (b, req, ip) => {
 A.otpReq = async (b, req, ip) => {
   const rl = await rlCheck('otp:' + ip, 5, 3600e3); if (rl.blocked) return [429, { err: 'Too many requests. Try again later.', retryAfterSeconds: rl.retry }]; await rlHit(rl);
   const em = lc(b.email), ac = await kget('acct:' + em);
-  if (ac && ac.tid) { const row = await getB(ac.tid), u = row && (row.d.users || []).find(x => x.id === ac.uid); if (u && u.role !== 'manager' && u.role !== 'platform' && u.st !== 'suspended') { const otp = String(100000 + crypto.randomInt(900000)); await updB(ac.tid, d => { d.otps = (d.otps || []).filter(x => x.uid !== u.id || x.status !== 'open'); d.otps.push({ id: uid(), uid: u.id, name: u.name, email: u.email, otp, exp: now() + 6e5, tries: 0, status: 'open' }); return d; }); } }
+  if (ac && ac.tid) { const row = await getB(ac.tid), u = row && (row.d.users || []).find(x => x.id === ac.uid); if (u && u.role !== 'manager' && u.role !== 'platform' && u.st !== 'suspended') { const otp = String(100000 + crypto.randomInt(900000)); await updB(ac.tid, d => { d.otps = (d.otps || []).filter(x => x.uid !== u.id || x.status !== 'open'); d.otps.push({ id: uid(), uid: u.id, name: u.name, email: u.email, otp, exp: now() + 6e5, tries: 0, status: 'open' }); return d; }); await mail(u.email, 'DK SPA POS: your password reset code', otpMail(u.name, otp)); } }
   return { ok: true };
 };
 A.otpUse = async (b, req, ip) => {
