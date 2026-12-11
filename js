@@ -1,224 +1,392 @@
-const IMG={"mpesa": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgNDAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiPjx0ZXh0IHg9IjUwJSIgeT0iMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzQzQjAyQSI+TS1QRVNBPC90ZXh0Pjwvc3ZnPgo=", "airtel": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cGF0aCBmaWxsPSIjRTQwMDAwIiBkPSJNNy4xMzcgMjMuODYyYy43OSAwIDEuNzA4LS4xOSAyLjc1MS0uNTU0IDEuNTUtLjUzOCAyLjc4NC0xLjI4MSAzLjk4Ni0yLjAwOWwuMzE2LS4yMDVhMjkuNzMzIDI5LjczMyAwIDAgMCAzLjc2NC0yLjcyIDE2LjU3NCAxNi41NzQgMCAwIDAgNS40NTctNy41MjljLjM5NS0xLjEzOC45NDktMy4zODQuMjY4LTUuNDg3YTcuMTE3IDcuMTE3IDAgMCAwLTIuODYyLTMuNzQ5Yy0uMTU4LS4xMjYtMS44OTgtMS40Ny01LjIwMy0xLjQ3LTMuMDA1IDAtNi4zMSAxLjEwNy05LjgwNiAzLjMybC0uMTEuMDgtLjMxNy4yMDVhMjAuMTMzIDIwLjEzMyAwIDAgMC0yLjMwOSAxLjY5M0MxLjU4NSA2LjgxMy0uMDkxIDkuMTA2LjAwNCAxMS4wNjdjLjAzMS43OS40MjcgMS41MzQgMS4wNzUgMi4wMDhhMy40NzIgMy40NzIgMCAwIDAgMi4yMTQuNjhjMS44MDMgMCAzLjc2NS0uOTQ4IDUuMTA5LTEuNzRsLjI1My0uMTU3LjY5Ni0uNDQzLjIzNy0uMTU4YzEuODk4LTEuMjM0IDMuODc1LTIuNTE1IDYuMTA1LTMuMjU4YTUuMjU1IDUuMjU1IDAgMCAxIDEuNTUtLjI4NSAzLjE2MyAzLjE2MyAwIDAgMSAuNjY0LjA4IDIuMTEyIDIuMTEyIDAgMCAxIDEuNDcgMS4xMDZjLjUyMyAxLjAxMi4zOTYgMi42MS0uMzE2IDQuMDhhMTcuODcxIDE3Ljg3MSAwIDAgMS00Ljg4NyA1LjgzNiAxOS40ODggMTkuNDg4IDAgMCAxLTMuMTk0IDIuMjE1bC0uMDk1LjAzMWE5LjYzNCA5LjYzNCAwIDAgMS0xLjQ3MS42OTZsLS4wOC4wMzItLjQxLjE1OGMtMi4yMy41Ny0uODctMS4zMjktLjg3LTEuMzI5LjQ3NC0uNTM3Ljk4LTEuMDI4IDEuNTE4LTEuNTAyLjMxNi0uMjY5LjYzMy0uNTU0LjkzMy0uODU0bC4wNjQtLjA2M2MuMzk1LS4zOC45MzMtLjkwMi45MDEtMS42NDUtLjA0Ny0uOTgtMS4wNzUtMS41ODItMi4wNTYtMS42MTNoLS4wNjNjLS45NSAwLTEuODE5LjUyMi0yLjQwNC45OGE3LjI3IDcuMjcgMCAwIDAtMS41OTggMS43NGMtLjYuOTAxLTEuODUgMy4yMjYtLjYzMiA1LjA3Ny40OS43NDMgMS4zMTMgMS4xMjMgMi40MiAxLjEyM3oiLz48L3N2Zz4K", "pesalink": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgNDAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNDAiPjx0ZXh0IHg9IjUwJSIgeT0iMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzJGQjZFOCI+UGVzYWxpbms8L3RleHQ+PC9zdmc+Cg==", "etims": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzAgNDAiIHdpZHRoPSIxMzAiIGhlaWdodD0iNDAiPjx0ZXh0IHg9IjUwJSIgeT0iMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyMiIgZmlsbD0iI0U4NTA1QiI+S1JBIGVUSU1TPC90ZXh0Pjwvc3ZnPgo=", "whatsapp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cGF0aCBmaWxsPSIjMjVEMzY2IiBkPSJNMTcuNDcyIDE0LjM4MmMtLjI5Ny0uMTQ5LTEuNzU4LS44NjctMi4wMy0uOTY3LS4yNzMtLjA5OS0uNDcxLS4xNDgtLjY3LjE1LS4xOTcuMjk3LS43NjcuOTY2LS45NCAxLjE2NC0uMTczLjE5OS0uMzQ3LjIyMy0uNjQ0LjA3NS0uMjk3LS4xNS0xLjI1NS0uNDYzLTIuMzktMS40NzUtLjg4My0uNzg4LTEuNDgtMS43NjEtMS42NTMtMi4wNTktLjE3My0uMjk3LS4wMTgtLjQ1OC4xMy0uNjA2LjEzNC0uMTMzLjI5OC0uMzQ3LjQ0Ni0uNTIuMTQ5LS4xNzQuMTk4LS4yOTguMjk4LS40OTcuMDk5LS4xOTguMDUtLjM3MS0uMDI1LS41Mi0uMDc1LS4xNDktLjY2OS0xLjYxMi0uOTE2LTIuMjA3LS4yNDItLjU3OS0uNDg3LS41LS42NjktLjUxLS4xNzMtLjAwOC0uMzcxLS4wMS0uNTctLjAxLS4xOTggMC0uNTIuMDc0LS43OTIuMzcyLS4yNzIuMjk3LTEuMDQgMS4wMTYtMS4wNCAyLjQ3OSAwIDEuNDYyIDEuMDY1IDIuODc1IDEuMjEzIDMuMDc0LjE0OS4xOTggMi4wOTYgMy4yIDUuMDc3IDQuNDg3LjcwOS4zMDYgMS4yNjIuNDg5IDEuNjk0LjYyNS43MTIuMjI3IDEuMzYuMTk1IDEuODcxLjExOC41NzEtLjA4NSAxLjc1OC0uNzE5IDIuMDA2LTEuNDEzLjI0OC0uNjk0LjI0OC0xLjI4OS4xNzMtMS40MTMtLjA3NC0uMTI0LS4yNzItLjE5OC0uNTctLjM0N20tNS40MjEgNy40MDNoLS4wMDRhOS44NyA5Ljg3IDAgMDEtNS4wMzEtMS4zNzhsLS4zNjEtLjIxNC0zLjc0MS45ODIuOTk4LTMuNjQ4LS4yMzUtLjM3NGE5Ljg2IDkuODYgMCAwMS0xLjUxLTUuMjZjLjAwMS01LjQ1IDQuNDM2LTkuODg0IDkuODg4LTkuODg0IDIuNjQgMCA1LjEyMiAxLjAzIDYuOTg4IDIuODk4YTkuODI1IDkuODI1IDAgMDEyLjg5MyA2Ljk5NGMtLjAwMyA1LjQ1LTQuNDM3IDkuODg0LTkuODg1IDkuODg0bTguNDEzLTE4LjI5N0ExMS44MTUgMTEuODE1IDAgMDAxMi4wNSAwQzUuNDk1IDAgLjE2IDUuMzM1LjE1NyAxMS44OTJjMCAyLjA5Ni41NDcgNC4xNDIgMS41ODggNS45NDVMLjA1NyAyNGw2LjMwNS0xLjY1NGExMS44ODIgMTEuODgyIDAgMDA1LjY4MyAxLjQ0OGguMDA1YzYuNTU0IDAgMTEuODktNS4zMzUgMTEuODkzLTExLjg5M2ExMS44MjEgMTEuODIxIDAgMDAtMy40OC04LjQxM1oiLz48L3N2Zz4K", "gmail": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cGF0aCBmaWxsPSIjRUE0MzM1IiBkPSJNMjQgNS40NTd2MTMuOTA5YzAgLjkwNC0uNzMyIDEuNjM2LTEuNjM2IDEuNjM2aC0zLjgxOVYxMS43M0wxMiAxNi42NGwtNi41NDUtNC45MXY5LjI3M0gxLjYzNkExLjYzNiAxLjYzNiAwIDAgMSAwIDE5LjM2NlY1LjQ1N2MwLTIuMDIzIDIuMzA5LTMuMTc4IDMuOTI3LTEuOTY0TDUuNDU1IDQuNjQgMTIgOS41NDhsNi41NDUtNC45MSAxLjUyOC0xLjE0NUMyMS42OSAyLjI4IDI0IDMuNDM0IDI0IDUuNDU3eiIvPjwvc3ZnPgo=", "gok": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiPjx0ZXh0IHg9IjUwJSIgeT0iMjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIyMCIgZmlsbD0iI0Y1RjVGNSI+R292LiBvZiBLZW55YTwvdGV4dD48L3N2Zz4K"},DKI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIIAAACBCAMAAAA7SZJhAAAAkFBMVEX////+//////7//v7+/v/+/v7+/v39/v7//f7+/f7+/f3+/fz9/f79/f39/fz+/Pz8/fz8/Pz8/Pv7+/v4+/j5+Pn39/f19vb08/Py8vL25t/s8O/m6eXg3t7O1tPUyMKyvrCxrKXVjWOGoYZQjng0eGAEdn3vZQ3qWQKLWCQ2ZRMvYwgvZAMXYzkeVxcaRg7sylkdAAAW70lEQVR42s1b62KyOhaNUqBQo1zKzXAtYPtRW97/7WbtBBQQbTvzZ3LOZwWBrOy99i0JjC2bxh6e0thW057YWpOXbdjv2/iYjb5sO2txwtpNvs/+0NX6f9ue6ENi0HVt+gO/fNxt/KeLzcu3zfoTrrgVgpuBmLplWY96pq9s0pH2l8HPnzxIYQn94fjtCRaLP5TRalt0M4Pwh2Zj3DRywx5OGL+7a+XSuxDsHwRpGQ8v5Q8HPrvpAoGr26yV8fBJ3wb9M2wbH+oxhmHdpQP/lUDXpWA/ksFOyp+7nu/7nsv39igY4yHv+D0ZDxDM3Ujy+SXL+/BMdO4HURTFcZwk+IijMPC5veT5zd3bv0lhtZEOdO6HURxRr67jug53JR7gCFx9DcVddpkXMf0BAre4HL6PzkzHQ3Pk514CAwqfg6OPLUODGk3ZsXaR0Yjgnmu5wrO5j/H7OuPefuHpt56rb/0oiQPOr7JgfGkP5l1FPE30tr3teyChH8chR/90R5yVVV3XTYOPqkhdnPIcxsMkCbhl/SDN3UIlv1OEYUMCId96nLEgr5qu+zyPrf/suroUeIrHeCQS37TvORM+JdY9CLa1RkMd44t2zEMszuumo44/p+3cn7umhCw85gsRHuzHgYGzma0sIawOADrwmaOz17Km4Y8dz1p/bsuAQUxxGrvWX3z9jR4MFcQnhsCDJNwaHnNLCGDSfdfWRIVKsqLrzn3flYz5EETi8/8Fwo1bcaPEh4RZfgGgui/zVCQCzimCixJZUdVA0aTM1/VE+Py38eYXdPTihAOBgApGxX+2dS6SMIoCgzFja5h7zw+CIMnK+vxZMr5niQgeeYg/WYTtJzEzOSvaK4C6SOGUX03cKPJUdzmHvTOoCijy+rPWmQsMvv3biDWBYN/CNAkB11gFEUgt9H2Tizh0qf+0bNo6882hCw4YXhDlTZsy7qbx3jKNa6zh9/MW6dz0O+6d+0kEJYT1RQRtIeJgu8P4y+YEfcTRVGRc30IlVZ2YPBPuNZ1Zs3N7XRH2IrEkGYAGzUDD/rsCAIiZpfXp66tKIY4bJW695yxlepb601HZS59k/I4LLhC4EwQtBs10l0Xl6fRVZ3HE2aq2Dz6LC0Dgt17JGDq3V7lgLkMTjxO2Z6I9kxlCCXUK64QI8tPp1JZJ4rE7JDswVhbCvw6Vkq2phdgzStxk0Jc4xUOx4zyEDOR/fZUkTIMIaiBosiS8B8DmcGJVFu9VT9be9T0PaQX+efThcnPdKPkMnY3kPBDkkWrSAhB8l2Amd1nakBIgjxfPfjkcDi9I8uZpHmdZheiJuG2TUVN2hfxq8gkG8XWj3M20ZipjqAYtfJfgoeFLJXzV+OlSOG42G1SEQDMqcRPVVZ5GqsoKksAFUCRXe9c9uPI7RRxjd5eOF3g8Sp48lncSwWdfxSGz3QuC41tRvB0LfBQeDYuq0w0FSMY4y4EgdA0udemzFyQkG00HUPayxeeG2QJaWkJgc/cF4kAN+j5qlTH0NVTPFYJTDTspPt7fP45vH+8fb8XHG7XiGDB2UHogLeimBRmIQNOZ522DzcY/vITM8n3joLMkDZQbuZGCLdNzU9ljoohAqUHfJNIYBwSRwY5XCH71QQfv70DBNi+AIPLElUUfEGxfNsXb23txAMr345E+C11LsohjmKYpre/iHYmDxsgF3O26LJO50ee5y2KmOywjBE1K3moCoSjwF4fUigM7cM3P4RkxRpKBvXnDlW8xfRbHd/qeBizNY77GBWPitFyRwAOQTyIqFjHIakYN+YM83tiHGYQPkOJdgvh4fzuyg8XS1LcHBE8SgXdFUCUB80tAsJYxwpp5TTMUrsNyGRZAhBhexmHkD05VjAF6cy58YGTF2wCiACHcNHEVD2yJ4DBBIEIgKNOQz2OENi/lbP0AIThPyjGfuzRk5kCERgRIzQ9zCOhYBFE2qKOAnoI0DAmB7LsK3iCkKwJeVTm5zvsxgtgYpD5XQiB7DLjpmIIQnIqISQd8XEBIECGj4p/EcASGOEsDbRNIBN4SQS29hvkwTPFEjH7x89xi4Iar1NDEEr13C8EwtIOZ/ZO2EdovXITGgIBk8O+KQK8o4/Fp7kp7AMEH61naSTL2ZaBzdyOt4ZQHTF+XgmbTaYXhjXk6MzahRBBOZADnwkgGsTuSkS+M8uIdwxRkLAcmCMnFRgnBVenkDRckBBRaxT+lihfoAgj+lfH7RAYRIYAMPPsSCvi6FLhImcMUGfs6MM3BJZxKb8hojVspKPGxSophc1AIqO8ZgrIusthfzETMIVhKDwkSM5mxn7vc21oDE9rU1e9KQYE3EknJIzuODJjyYEBgXiOrTO2mEJTHsmBSe6kHcs2hB5ebSCHUvqOcNx71vrSIEZwUQ5G8XxDkMwTQgk5JrT2Zy5EQrO10LjNO+WgPfbUj8ZbKIrWhm7wr3le4IGNUKjWBkzMEbyJ6GhFYupxjuLoASUfrisCWVNgrKkAP/ELGNlVpDXzWZ0a9LyBIWRomnXw/qr4nCAYZuLat/VxNuWnKWNjJbK0Ve+4w5ZaawFEDjbq+Pi4hDLMKHhsgKBlkA4J41IKxks7fQvBTMXgF2MNhPwbpU/Xs2LKT8vt8LoslhBlTs7cZgsEWEn9nz5hvz6RwCVx2kMZblssSvq8QEXxlD6dSM3XLBqKm6T/P9fEtu6XjCKEQiBgfA4IIoZ5kQAjslRL3VgphNhgENFEw8gqNco0M3DE4dCQxtAW7L4UihE8ceJDmKPiLkqzxdrJpbpQDPDPKQkemrZSrIFPfOApCxixygVu/O9d1Dyk1RbHwC7oKoh8f6fGCQHSd0PYM1dU0NE2nsgYI1zNGnAUSAqVLKWVLio0oVi3Fhabv6rqDILo6R9I0U8RB0TE5flQKgdn158bfc045hCwg+JoiZvOiCkKtIMTGmLQiVXgywV86hgiaqpEX1DTe96sUjI3UTnR8j+WXLCuJOMzb+mm0X5jCwMobLnBA2A9SaAPDukBIzLFUqaUEqlbmlRWxMhnU+LJVY3+NKzJb0gKu7s4V6BBSXr02+yjnHS1C86T4YMcDFwiCb5oTCMO9jgUq4McK2qC/efGWbNR8vNQD2GgeyCTeYdqQAMjbUS4ViwEDn899XKWgGeReLDvKYnOwCEC4KKIVzByWtPa7qocgPpuyJg8GAxW6hbph96JJIbyn+wO8JPQB2pzr57YnYntMTKagJsnqpZRRq1gGMuUs2bJCQQiuEE4puxRhCBNNL6lQtj2ua2I5MuOwkUKoghfykuCij5/PpQB52mSLCiOhWGsb92fcbIJlhlk65kxtqF+cI4zyWgc6elBKLXSVVErN96a0yHfpFKkeJv8Qbuk5XUYErl3H4Gl8WNSO9gWCtEtVjAdZxhAHCEKXsKsU8uu0tr73XrVEGua5rkgOJfMOCgGEEBmWvRUfxIltDm/evVakEFAyQOK6myIwDGNlhc4HBIfJiQ34BT6mTKeSORcmUXXqs0xqoyYDaf2XzUYheBM0vyLj1fsRrMKvjTSLEhiiwSzG6S9jOcWhqTCV7zxpeIjVjCMyKgg1c0aFsWNxPG68fVB9A0MJJAB7pHSVHHLEyIvaAgnU28GUvdcMpOjIU9Os6NNgl/ZqjLB0wxVFpMAjILK9bg4xonlWSdM4wohtTJSd6L6EdWRv70oGVH+OrhqMDHyNzKKEWyecDpnFj4uEPMnTIXckt6YPmePpJIgMmsG4sv4jtVhQ5O5gdFRco8vs4ihts0IhnXEzkhJISSGvHJ6aSlrjEQSbh3kORsuatrYoXyhHPjoQiSCVvg2lNIBk/blq+1YGyH9Vmly9vU2rSIImHIiSoiCzIDGk/mCX7BbCMB0XZAVIKIneCZpbySZkcPWmZOYFwsc7dF11fQk38O8tp3LpGguNl+dnJs267/sugj9DArKH973Od+1WZ+JtXxSC6aQJ4iPI4LdXTaDghqerPi6tyL4rmD4kkIvEY+Z8HWGIKkVVVplWVmUR6CKP1GDNqSLM2eoYj6GJgGyCyODwMW2CWbo0pqYTydulVVHT9sURSVHkS8+xMhXI9/uDDmvkmg9TziN+S0dr5rGMIEMhyTIy+iY0aOAKQkNT3twU360wRaJaJKKqLUQUBC9sJSmbzvPCCZhbcElONBnEGQpKbJTCLI+BWWbgHKVnShPPzUhIOcFR9k3GXg/UPM9GQhS7TGNjj/YsRR2lbUCHtDSZDZMLxuNVGR5lhe9upRhqQPBGm2h8Z8ibWpjHKE7f3862MdyZf3eZibsrmmExrMlKmbk6De6LksRAfq1LtyBV3E7YwPcJzpfsyVtf0Vw/CxLUyFvKPD7s5ptP5hCG026clz53EnK/lfRO1WnMWxw5kQCfWEfM43cRLNYGvT0rutxnKYSwnJ+/rNbOmAy7JIde9uRTYFs8bEff4EqZFrQymTPm/WbvCc08QKSl6+hyht4w9GWM0G5UCDaUyaAK2CUSyPLrykguKYlEoEbd5fGHq194tgkACKqV/8ryKhumSeRF2pWOAz1M8lraKIZCd1237Tt4Ioe8waAKwRQlgaE7tyVqNW9vDGJcW5NzAEAgtajCgElz4NNFEeOaxC9v5mFaQhVbgUhYa47JzXQQQ/NqclU2fQND10BaTPcce9UZOJ5Oq0gdPHMUMiHNwSJ3YE5kNUlfpzdzN87KlCE+fPefpWTkqIp6KzHgp1ambk2V0US843l7Wi0cHs05TmiM7XJaQe0KIEgqVHWuufBclnlvbcryRS7pgIyA0l+K2V+jZe52EkMi80biRJk58kF8LzdVeJ56LqdF/vO5b/I4YHFVobY2Z0sysnq4B8GwA1FA07AjhOKIc9s5NCMG/UnaxX5XfvdntYDc0ALy63VXxWual3VLi/z9dy1iZPBAACJY+mT2WdnlAoI2RjeT8yhVGOKmbxityUaDZZ7qV2mbIERa96ClXEX/7DraUTG0tuvUgj6JINJpsShDKWPRqK9Bkd+Eqdlyqe0qDK6pVcDATL5J2pEPgkml7jlVFL3aT3BeNCADgIIiKKyxzGiHx8IDXUsZPhzNTdzyCAM688C8JoaDYhcM5JZoVw0V+zkx/nxd1advUgOowAEgYCwuK5pj4YuK0v55qdSQcsgY/LtWFaA7h1IGDCfIx5QptbPVREkoCMe4n4LSJJhKFCLqQwRVnsZAYNl/3zzgRrCLnJMghE8LWBtvtAspCFOqw3XYQeRV3Xx9U9/9N22uoEnO0KfV9QpKEKFr34ujt1Of1/59tFBkJe2VGdaGbefiH8AIgGCuAwLDGA3mBiLLqWVpEgb+6yvHk0FDiAA0oD1hvsvtH+eahqU6Wzf8KAqjKI5C2qCRhzofFlThki7KgCQiQkErsPBmrrPf024rWp2VT06gArBAhB53I/m8yOc3gljTg41hBXGwgxd0YxEnKZ4UX65yNn7VXkGUEgXTHV811yZ6I4VJi6qGs0BOFQZBmIQ01WTKv4utFVMI/DoDGyQ+Un7avxElUQIB+7P8J62/LiBO5JUi/eqVRMqo6EPWjP5FEke0Jy9ge4TkPQsEYbhslhwXA574bdoUMJMlqKr4Fua6AUy4Jq6ay2kBsb5KgmA0AEKtxrcydMiC1d4zSlpN09D3zIMXd1gsXaQ9mWWQUuDLbQixoLjUfSM0a6tbozUNTG++vqYwqH19NZQSqEvQJjuk8+67o4xTFnT2gy0UEoEjxJalfV109Wscvb6+yn9DwwF9vjIzyCrIYminr1Pb1kgImBR9HM1aHEddmzfdq87S1DPsBzWl9KCmlwrU1h0EgYzlXqtY4G79JCvkjrsalRL8Txix6s71fc7Sb5hxmvn3jNIaEdiWl6ZbFIJl2rXVpJXl5KCmrVwrrezrcvWGrk7rb4GAJSHwuwtD1rAekCFbqXtS3mVPIwJSmWbp0LK0/sThTSvP9XARDmpKLlWzWPn9jfyR8zyloszSZ4nbzVZsN8kTxrW8zMBtWDMa4kTTfH933/332Prr1+/JyfES/CVt+XSzSfElKzMEzbQYlmqtVdfEL5kjyinyC3tYiz06g7KtC/i6fGzZ9StacWnDr2VZNG1OVqxqbHLXe/aKWsYdvI/5YJsd1fdF6vJ5kcDSQzXNSuYN/kiD6aEGVpc0fcniNJjEHwKT0C6X3S0dtWUBZlACXfqLuMW9LcZ1pzXDnCCqnFZdVKfh1lwOLyryxF2EzAkXpktkQSoYQiUcv4OylQ+RE545OQRjQ0C4fAaBmoBFiArCEHEyCAPxSjcil/V9fJK78eGk02S5W3kBYZiQdGkHkX5980MVwUzm6lt12nH3e/KC+EPTA3t2fZzajDvkYxeTkj/ypxgGcdnBZN9zTajnBBIElpPTzw9lGdCbEDhEPGK2kLEgp6iBU6nu6qh6dLV6pxW19FMlrsaXSsiUqa7CkswzB2G2URbyeeamjNZashFZWdScyPG2IU0yOaZen04t1bUZRYKvU42ESSA+MdrsVKv5aSpCZWv36kseNjKJS5s+M01UtmwbZzHXH0z0DNjC1Ed2dGqkhQmCQP20RVq0pzxFolIUNDOPS3DMJAQ1M8uyIu86uOqyb8k4w4r+FkXUfGZUXBeAkCeX4tNcFPdXjhpJ5tK6XMmESEWgINQ4ROA41YCA06c220SnFseahHC18a5LqbeKHKTf9sqNN+cCzlJKgSCsxYjt1DtxkZm61pxyp6VFWkDY+BtAMAMHvY2z4gHwlACabnASpY85TPMBgq7T5jzUUVl3zhzfk/NWtO6pIJjz2ne5nUZ6BZG5Ozw8ZyW04Z9O8NZSCiFJITs1CDqnJvEpUyF2kBQupB6lIINV2p5zmNQTICBoNVMI62FqWH7X90nm0yaiOjJfIYX2lPqRCTARE9AOFIEKojllYAfa6RQBFPIHX5tAqPo63hqhBigC6QVrPiUuaGWqCGtta9U4xyKYKVQF2b5UamoDA4aNNEIp4qvNTl95nAT1V61mZwdKsu6cMkPQ1HfXZWmHv59d0vaZYV64YA+7J8xljNBGPhpBljPKURtKCcOXiv6IuGpaZGUsbeTpHLEgBEcE/sgrK1nWWHrd0LxEQjc12fAQfMIiyhbeJCEp7KxlTbksan2RU8LA2PPzs+cjeTWMA23kiwPN4bb2bDwjHvmMzuHwEIJOLwx+XLbn58AcXOlzyKV7fQ6frRD9svDAUjn/Oy3t5K5JfjPNkxUZvY+3GXZVsunreZvhFP5Pc3X4NH11b/vovb2wyAJ7/lLeSrC2afdxVqIWlplnGOJ/amMeGo2nY6SvhbikqKlMFpLoQYuzcr65bB0CV3uwkZZOM7+1VpIbLGcnfrylSKOD/WNlzeVrKZGYJUWrDcVSOs2iZMb4+A4RuYoH2k/FvaXeToqTZVMbeYfvIXKFaDyIo4DShLWbrjfLstaa54mrENiwkCHLN9RvDoo4jkNHUt6hEwf60YZx0w8H90A/76gipgsOe1yBy50DPg/7w1gIUk1405W94qDlLv+JQJ6NSYpvLecpLJrGs9X03Y6Mzbo3H0zv6xi7P8yyqNXjnWXb01d9rEs5aF+irfngZUZjWAO7Xq2IoN1dDHj43tev3jpZfc/h6U8vqtyDs7kV7TUF1ufrEvbvXlBZQrB+fBNyIWnLXl41CXdsfIPN+mmxZlUR1qW6u/f2k/3oVT1++5x7bfsjF6zfvSTK75w0H9+mXbg8fbH1f2h8MVo+GcXOfAx7/W3zyXX8d28ePRSftjbhefsy48/Pf/RinL12OF8Fg2nyxy+w8T8O9S8XP3Il2yUdjdlguT7bLXx990a3rae/ILUf+ZwfvOPvXqXfTmeJ/tzY/0P7D8XezZNPOIW7AAAAAElFTkSuQmCC';
-const DEMO=location.hash==='#demo',K=DEMO?'dkspa_demo':'dkspa1',U=()=>Math.random().toString(36).slice(2,9),$=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const td=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-const addD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-const SW={'Dashboard':'Dashibodi','Bookings':'Miadi','Sales':'Mauzo','Clients':'Wateja','Services & staff':'Huduma na wafanyakazi','Expenses':'Matumizi','Inventory':'Bidhaa','Tasks':'Majukumu','Daily close':'Kufunga siku','Reports':'Ripoti','Team & rights':'Timu na haki','Platform':'Jukwaa','Audit log':'Kumbukumbu','New booking':'Miadi mpya','Save':'Hifadhi','Cancel':'Ghairi','Delete':'Futa','Void':'Batilisha','Complete':'Kamilisha','Walk-in sale':'Mauzo ya papo hapo','Add expense':'Ongeza gharama','New client':'Mteja mpya','Revenue':'Mapato','Net profit':'Faida halisi','Sign out':'Toka','Date':'Tarehe','Amount':'Kiasi','Service':'Huduma','Staff':'Mfanyakazi','Client':'Mteja','Status':'Hali','Today’s revenue':'Mapato ya leo','Upcoming appointments':'Miadi ijayo','Currency':'Sarafu','Tips':'Vidokezo','Discount':'Punguzo','Time':'Muda','Method':'Njia','New task':'Jukumu jipya','Done':'Imekamilika','Edit':'Hariri','Counted cash':'Pesa taslimu iliyohesabiwa','Opening float':'Pesa ya kuanzia','Difference':'Tofauti','Expected cash':'Pesa inayotarajiwa','Gross profit':'Faida ghafi','Total sales':'Jumla ya mauzo','Bookings today':'Miadi ya leo','Month revenue':'Mapato ya mwezi','Month profit':'Faida ya mwezi','Name':'Jina','Phone':'Simu','Visits':'Ziara','Price':'Bei','Add':'Ongeza','Assigned to':'Amepewa','Due':'Mwisho','Role':'Nafasi','Login':'Ingia','Login to continue':'Ingia ili kuendelea','Email address':'Barua pepe','Password':'Nenosiri','Remember me':'Nikumbuke','Forgot password?':'Umesahau nenosiri?','Powered by':'Inaendeshwa na','Works with':'Inafanya kazi na','Messages':'Ujumbe','Book a visit':'Weka miadi','Book your visit':'Weka miadi yako'};
-const ALL=['dash','book','pos','cli','msg','svc','exp','inv','tasks','close','rep','mpesa','camp','web','users','log'];
-const NAMES={dash:'Dashboard',book:'Bookings',pos:'Sales',cli:'Clients',msg:'Messages',svc:'Services & staff',exp:'Expenses',inv:'Inventory',tasks:'Tasks',close:'Daily close',rep:'Reports',mpesa:'M-Pesa',users:'Team & rights',camp:'Promotions',web:'Website',log:'Audit log'};
-let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!D)D={biz:'My Barber, Salon & Spa',accent:'#e8731c',cur:'KES',lang:'en',seq:0,log:[],plan:{fee:0,due:'',status:'active',note:''},mods:{inv:1,tasks:1,close:1},
-mp:{env:'sandbox',ck:'',cs:'',sc:'',till:'',pk:'',tt:'CustomerPayBillOnline',cb:'',ar:'DKSPAPOS',td:'Payment',init:'',cred:'',res:'',to:'',conf:'',val:''},
-services:[['Haircut',800,30,'Barber'],['Beard trim',400,20,'Barber'],['Styling & blow-dry',2000,60,'Salon'],['Braiding',2500,120,'Salon'],['Facial',2500,45,'Spa'],['Swedish massage',3000,60,'Spa']].map(a=>({id:U(),name:a[0],price:a[1],dur:a[2],cat:a[3]})),
-staff:[['Brian','Barber','commission',0,40],['Amina','Stylist','hybrid',5000,30],['Grace','Therapist','commission',0,50]].map(a=>({id:U(),name:a[0],role:a[1],model:a[2],base:a[3],comm:a[4]})),
-clients:[],bookings:[],sales:[],expenses:[],products:[],tasks:[],closes:{},
-users:[{id:U(),name:'DK Global Tech (Platform admin)',email:'dkglobaltech@gmail.com',pw:'',role:'platform',perms:ALL}]};
-const TPL={conf:'Hello {client}, thank you for booking with {biz}. We have reserved {service} for you on {date} at {time} with {staff}. See you soon!',rem:'Hi {client}, a friendly reminder of your {service} appointment at {biz} on {date} at {time}. Reply here if you need to reschedule.',thx:'Dear {client}, thank you for visiting {biz}. You were served by {staff} for {service}. We truly appreciate you choosing {biz} and look forward to seeing you again!'};
-D.wa=D.wa??'';D.tpl=D.tpl||{...TPL};if(!DEMO){D.users=D.users.filter(u=>!u.email.endsWith('@demo.com'));if(!D.users.some(u=>u.role==='platform'))D.users.unshift({id:U(),name:'DK Global Tech (Platform admin)',email:'dkglobaltech@gmail.com',pw:'',role:'platform',perms:ALL})}if(DEMO&&!D.seeded){D.seeded=1;D.demo=1;D.biz='Glow Barber, Salon & Spa (Demo)';D.wa='254700000000';D.users=[{id:U(),name:'Demo Manager',email:'manager@demo.com',pw:U()+U(),role:'manager',perms:ALL.slice()},{id:U(),name:'Demo Reception',email:'reception@demo.com',pw:U()+U(),role:'reception',perms:['dash','book','pos','cli','msg','tasks']}];D.clients=['Mary Wanjiru','John Otieno','Aisha Hassan','Peter Kamau','Grace Achieng','David Mutua'].map((n,i)=>({id:U(),name:n,phone:'07120000'+(10+i),notes:'',oi:i%2?0:1}));D.bookings=[];for(let i=0;i<14;i++){const sv=D.services[i%6],pm=['Cash','M-Pesa','Card'][i%3];D.sales.push({id:U(),rc:'RC-'+String(++D.seq).padStart(5,'0'),date:addD(td(),-(i%7)),cl:D.clients[i%6].id,svc:sv.id,st:D.staff[i%3].id,amount:sv.price,disc:0,tip:i%4?0:100,pm,ref:pm==='M-Pesa'?'DEMO'+i:'',by:i%2?'Demo Manager':'Demo Reception',tm:'1'+(i%9)+(i%2?':30':':00')})}[['Rent',15000],['Products & supplies',4200],['Utilities',2100]].forEach(e=>D.expenses.push({id:U(),cat:e[0],note:'',amount:e[1],pm:'Cash',date:td()}));D.products=[{id:U(),name:'Hair gel',type:'retail',cost:250,price:450,stock:2,re:3},{id:U(),name:'Shampoo (backroom)',type:'backroom',cost:600,price:0,stock:8,re:3}];[1,2].forEach(i=>D.bookings.push({id:U(),cl:D.clients[i].id,svc:D.services[i].id,st:D.staff[i].id,date:addD(td(),i),time:'1'+(i+1)+':00',status:'booked',src:'demo'}));D.tasks.push({id:U(),title:'Restock hair gel',to:D.users[0].id,due:td(),status:'open'});D.log=[['Demo Manager','Login'],['Demo Reception','Login'],['Demo Reception','Booking: Aisha Hassan '+addD(td(),1)+' 13:00'],['Demo Reception','Sale RC-00003 KES 800 Cash'],['Demo Manager','Daily close saved']].map(x=>({t:new Date().toLocaleString(),d:td(),u:x[0],a:x[1]}))}if(DEMO&&!D.users.some(u=>u.role==='staff'))D.users.push({id:U(),name:'Demo Stylist',email:'staff@demo.com',pw:U()+U(),role:'staff',perms:['dash','book','pos','tasks']});D.reqs=D.reqs||[];D.imgs=D.imgs||[];D.logo=D.logo||'';D.kra=D.kra||'';D.plan.setup??=20000;if(!D.plan.fee)D.plan.fee=10000;D.tpl.nw=D.tpl.nw||'Hi {client}, something new at {biz}: {news}. Reply here or book online to reserve your slot!';D.users.forEach(u=>{if(u.role==='manager')['web','camp'].forEach(x=>u.perms.includes(x)||u.perms.push(x))});D.users.forEach(u=>{if(u.role!=='platform'&&u.perms.includes('book')&&!u.perms.includes('msg'))u.perms.push('msg')});
-if(DEMO&&!D.demo){D.demo=1;const sv=D.services[0],st=D.staff[0],c={id:U(),name:'Demo Client',phone:'0712345678',notes:'Demo'};if(sv&&st){D.clients.push(c);D.bookings.push({id:U(),cl:c.id,svc:sv.id,st:st.id,date:addD(td(),1),time:'10:00',status:'booked',src:'demo'})}}
-let cur=null,view='dash',per='month',cT,scr='land',it;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};if(DEMO)cur=D.users[0];
-const lg=a=>{D.log.unshift({t:new Date().toLocaleString(),d:td(),u:cur?cur.name:'—',a});D.log.length=Math.min(D.log.length,3000);save()};
-const idle=()=>{clearTimeout(it);if(cur)it=setTimeout(()=>{lg('Auto-logout (inactive)');cur=null;scr='login';render()},6e5)};['click','keydown','touchstart'].forEach(e=>addEventListener(e,idle));
-const t=s=>(D.lang==='sw'&&SW[s])||s;
-const m=n=>D.cur+' '+Math.round(n).toLocaleString();
-const by=(l,id)=>l.find(x=>x.id===id)||{name:'—'};
-const can=p=>cur&&(cur.role==='platform'||cur.perms.includes(p));
-const sum=l=>l.reduce((a,x)=>a+x.amount,0),SL=()=>D.sales.filter(x=>!x.void);
-const tb=(h,r,e)=>r.length?`<div class="wrap"><table><tr>${h.map(x=>`<th>${t(x)}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:`<div class="empty">${e}</div>`;
-const inPer=d=>per==='all'||(per==='today'?d===td():per==='week'?d>=addD(td(),-6):d.slice(0,7)===td().slice(0,7));
-const mins=x=>+x.slice(0,2)*60+ +x.slice(3,5),dur=b=>by(D.services,b.svc).dur||30;
-const ph254=p=>{let d=String(p||'').replace(/\D/g,'');if(d[0]==='0')d='254'+d.slice(1);else if(/^[17]\d{8}$/.test(d))d='254'+d;return d.length>=11&&d.length<=13?d:''};
-function parse(tx){const l=tx.toLowerCase(),SY={fade:'hair',cut:'hair',trim:'beard',shave:'beard',beard:'beard',braid:'braid',plait:'braid',weave:'braid',style:'styl',blow:'styl',facial:'facial',massage:'massage',spa:'massage'};
- let sv=D.services.find(s=>l.includes(s.name.toLowerCase()));
- if(!sv)for(const k in SY)if(l.includes(k)){sv=D.services.find(s=>s.name.toLowerCase().includes(SY[k]));if(sv)break}
- let d='';const T=td();if(/today/.test(l))d=T;else if(/tomorrow/.test(l))d=addD(T,1);else{const iso=l.match(/\d{4}-\d{2}-\d{2}/);if(iso)d=iso[0];else{const W=['sun','mon','tue','wed','thu','fri','sat'],i=W.findIndex(w=>new RegExp('\\b'+w).test(l));if(i>=0){const c=new Date(T+'T12:00').getDay();d=addD(T,(i-c+7)%7||7)}}}
- let tm='';const x=l.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/)||l.match(/(\d{1,2}):(\d{2})()/)||l.match(/\bat\s*(\d{1,2})()()/);
- if(x){let h=+x[1];const mi=x[2]||'00';if(x[3]==='pm'&&h<12)h+=12;if(x[3]==='am'&&h===12)h=0;if(!x[3]&&h>=1&&h<=7)h+=12;if(h<24)tm=String(h).padStart(2,'0')+':'+mi}
- return {sv,d,tm}}
-function createBk(n,p,svc,date,time,src,oi){
- if(!n||!p||!svc||!date||!time)return {e:'Enter your name, phone, service, date and time.'};
- const ph=ph254(p);if(!ph)return {e:'Enter a valid phone number.'};if(date<td())return {e:'Pick today or a later date.'};
- const s=mins(time),e=s+(by(D.services,svc).dur||30);
- const fr=D.staff.find(x=>!D.bookings.some(b=>b.status!=='cancelled'&&b.st===x.id&&b.date===date&&s<mins(b.time)+dur(b)&&mins(b.time)<e));
- if(!fr)return {e:'That time is fully booked. Please pick another time.'};
- let cl=D.clients.find(x=>x.phone&&ph254(x.phone)===ph);if(!cl){cl={id:U(),name:n,phone:p,notes:''};D.clients.push(cl)}
- if(oi)cl.oi=1;const b={id:U(),cl:cl.id,svc,st:fr.id,date,time,status:'booked',src};D.bookings.push(b);lg(`Booking (${src}): ${n}`);return {b}}
-const fill=(k,b)=>{const c=by(D.clients,b.cl),f={client:String(c.name).split(' ')[0],service:by(D.services,b.svc).name,staff:by(D.staff,b.st).name,date:b.date,time:b.time,biz:D.biz};return D.tpl[k].replace(/\{(\w+)\}/g,(_,x)=>f[x]??'{'+x+'}')};
-function sendMsg(id,k){const b=D.bookings.find(x=>x.id===id),c=by(D.clients,b.cl),ph=ph254(c.phone),tx=fill(k,b);
- $('md').innerHTML=`<form><h2 style="margin:0;font-family:Fraunces,serif">WhatsApp message</h2><p style="color:var(--mu);margin:6px 0">To ${esc(c.name)} · ${esc(c.phone||'no phone')}</p><pre>${esc(tx)}</pre><div class="err">${ph?'':'This client has no valid phone number.'}</div><div class="row"><button type="button" class="btn g" onclick="cm()">Close</button>${ph?`<a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(tx)}" onclick="mark('${id}','${k}')">Open WhatsApp</a>`:''}</div></form>`;
- $('md').classList.add('on');$('md').querySelector('form').onsubmit=e=>e.preventDefault()}
-function mark(id,k){const b=D.bookings.find(x=>x.id===id);(b.sent=b.sent||{})[k]=1;lg(`WhatsApp ${k} to ${by(D.clients,b.cl).name}`);save();setTimeout(()=>{cm();render()},400)}
-function smart(){const p=parse($('mt').value),r=!p.sv?{e:'I couldn’t tell which service. Mention one, e.g. haircut or massage.'}:!p.d?{e:'Which day? Say today, tomorrow or a weekday.'}:!p.tm?{e:'What time? For example 3pm.'}:createBk($('mn').value.trim(),$('mp').value,p.sv.id,p.d,p.tm,'chat');
- if(r.e){$('me').textContent=r.e;return}save();render();sendMsg(r.b.id,'conf')}
-function tplEdit(){const c=D.tpl;form('Message templates',[{k:'conf',l:'Confirmation ({client} {service} {staff} {date} {time} {biz})',v:c.conf},{k:'rem',l:'Reminder',v:c.rem},{k:'thx',l:'Thank-you after service',v:c.thx}],v=>{if(!v.conf||!v.rem||!v.thx)return 'Fill in all three messages.';Object.assign(c,v)})}
-function ask(){const p=parse($('at').value),a=$('ar');if(!p.sv){a.textContent='Tell me the service you’d like, for example a haircut, braids or a massage.';return}
- $('bs').value=p.sv.id;if(p.d)$('bd').value=p.d;if(p.tm)$('bt').value=p.tm;
- a.textContent=`I picked ${p.sv.name}${p.d?' on '+p.d:''}${p.tm?' at '+p.tm:''}. ${!p.d?'Please set the date below. ':!p.tm?'Please set the time below. ':''}Add your name and phone, then press Book now.`}
-function bindLanding(){$('bd').min=td();$('bd').value=addD(td(),1);$('bf').onsubmit=e=>{e.preventDefault();const n=$('bn').value.trim(),r=createBk(n,$('bp').value,$('bs').value,$('bd').value,$('bt').value,'online',$('bc').checked);
- if(r.e){$('bo').innerHTML=`<p class="err">${esc(r.e)}</p>`;return}save();const b=r.b,sv=esc(by(D.services,b.svc).name),tx=`Hello ${D.biz}, I’d like to confirm my booking: ${by(D.services,b.svc).name} on ${b.date} at ${b.time}. Name: ${n}.`;
- $('bo').innerHTML=`<p style="color:#7fe0a6">Booked! ${sv} on ${b.date} at ${b.time} with ${esc(by(D.staff,b.st).name)}.</p>`+(D.wa?`<a class="btn lgb" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/${D.wa}?text=${encodeURIComponent(tx)}">Confirm on WhatsApp</a>`:'<p style="color:#a9b4b8">The spa’s WhatsApp number isn’t set yet, so we’ll message you.</p>')}}
-/* DK SPA POS logo */
-const LOGO=(s=40)=>D.logo?`<img src="${D.logo}" width="${s}" height="${s}" style="border-radius:16%;object-fit:cover" alt="">`:`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" aria-label="DK SPA POS logo"><defs><linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e8a96"/><stop offset="1" stop-color="#2f6b12"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgg)"/><path d="M32 7C38 15 38 23 32 30C26 23 26 15 32 7Z" fill="#fff"/><path d="M32 30C24 29 17 23 16 14C24 15 30 21 32 30Z" fill="#fff" opacity=".85"/><path d="M32 30C40 29 47 23 48 14C40 15 34 21 32 30Z" fill="#fff" opacity=".85"/><path d="M21 55L44 37M43 55L20 37" stroke="#ee6c1a" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="56" r="3.6" fill="none" stroke="#ee6c1a" stroke-width="2.4"/><circle cx="44" cy="56" r="3.6" fill="none" stroke="#ee6c1a" stroke-width="2.4"/></svg>`;
-const LOGOT=s=>`<span class="lgo">${LOGO(s)}<span>DK <i>SPA POS</i></span></span>`;
-const PW=`<span class="pw"><img src="${DKI}" alt="DK Global Tech">Powered by DK Global Tech</span>`;
-function cm(){$('md').classList.remove('on')}
-function form(title,f,cb){
- $('md').innerHTML=`<form><h2 style="margin:0;font-family:Fraunces,serif">${title}</h2>${f.map(x=>x.t==='chk'?`<label>${t(x.l)}</label>${x.o.map(o=>`<label class="ck"><input type="checkbox" id="f_${x.k}_${o[0]}" ${(x.v||[]).includes(o[0])?'checked':''}>${o[1]}</label>`).join('')}`:`<label>${t(x.l)}</label>${x.o?`<select id="f_${x.k}">${x.o.map(o=>`<option value="${esc(o[0])}" ${o[0]==x.v?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<input id="f_${x.k}" type="${x.t||'text'}" value="${esc(x.v??'')}" ${x.t==='number'?'step="any" min="0"':''} autocomplete="off">`}`).join('')}<div class="err" id="er"></div><div class="row"><button type="button" class="btn g" onclick="cm()">${t('Cancel')}</button><button class="btn">${t('Save')}</button></div></form>`;
- $('md').classList.add('on');
- $('md').querySelector('form').onsubmit=e=>{e.preventDefault();const v={};f.forEach(x=>v[x.k]=x.t==='chk'?x.o.filter(o=>$(`f_${x.k}_${o[0]}`).checked).map(o=>o[0]):$('f_'+x.k).value.trim());const r=cb(v);if(r){$('er').textContent=r;return}save();cm();render()};
+// DK SPA POS cloud API (Vercel serverless, Node 18+). No npm packages needed.
+// Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, ADMIN_SETUP_CODE, SESSION_SECRET (optional),
+//      RESEND_API_KEY + OWNER_EMAIL (optional email alerts)
+const crypto = require('crypto');
+const SB = () => (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
+const KEY = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '';
+const HD = () => ({ apikey: KEY(), Authorization: 'Bearer ' + KEY(), 'Content-Type': 'application/json' });
+const enc = encodeURIComponent, now = () => Date.now(), lc = s => String(s || '').trim().toLowerCase();
+const uid = () => crypto.randomBytes(5).toString('hex');
+
+/* ---------- storage (Supabase REST, table public.kv) ---------- */
+async function kget(k) { const r = await fetch(`${SB()}/rest/v1/kv?k=eq.${enc(k)}&select=v`, { headers: HD() }); if (!r.ok) throw new Error('kv get ' + r.status); const j = await r.json(); return j[0] ? j[0].v : null; }
+async function kput(k, v) { const r = await fetch(`${SB()}/rest/v1/kv?on_conflict=k`, { method: 'POST', headers: { ...HD(), Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ k, v, updated_at: new Date().toISOString() }) }); if (!r.ok) throw new Error('kv put ' + r.status); }
+async function kdel(k) { await fetch(`${SB()}/rest/v1/kv?k=eq.${enc(k)}`, { method: 'DELETE', headers: HD() }); }
+async function kcas(k, ver, v) { // compare-and-set on v.ver; ver==null => insert only
+  if (ver == null) { const r = await fetch(`${SB()}/rest/v1/kv`, { method: 'POST', headers: { ...HD(), Prefer: 'return=minimal' }, body: JSON.stringify({ k, v, updated_at: new Date().toISOString() }) }); return r.ok; }
+  const r = await fetch(`${SB()}/rest/v1/kv?k=eq.${enc(k)}&v->>ver=eq.${ver}`, { method: 'PATCH', headers: { ...HD(), Prefer: 'return=representation' }, body: JSON.stringify({ v, updated_at: new Date().toISOString() }) });
+  if (!r.ok) throw new Error('kv cas ' + r.status); return (await r.json()).length > 0; }
+const bk = tid => tid ? 't:' + tid : 'master';
+const getB = async tid => kget(bk(tid));
+async function updB(tid, fn) { for (let i = 0; i < 5; i++) { const row = await getB(tid); if (!row) return null; const d = fn(JSON.parse(JSON.stringify(row.d))); if (await kcas(bk(tid), row.ver, { ver: row.ver + 1, d })) return d; } throw new Error('busy'); }
+
+/* ---------- crypto ---------- */
+const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(pw, salt, 32, { N: 16384, r: 8, p: 1 }, (e, k) => e ? rej(e) : res(k)));
+async function hashPw(pw) { const s = crypto.randomBytes(16); return 's1$' + s.toString('base64') + '$' + (await scrypt(pw, s)).toString('base64'); }
+async function checkPw(pw, h) { if (!h || !h.startsWith('s1$')) return false; const [, s, k] = h.split('$'), d = await scrypt(pw, Buffer.from(s, 'base64')), kb = Buffer.from(k, 'base64'); return kb.length === d.length && crypto.timingSafeEqual(kb, d); }
+const SECRET = () => process.env.SESSION_SECRET || crypto.createHash('sha256').update('dkspa|' + KEY()).digest('hex');
+const sign = p => { const b = Buffer.from(JSON.stringify(p)).toString('base64url'); return b + '.' + crypto.createHmac('sha256', SECRET()).update(b).digest('base64url'); };
+function unsign(t) { if (typeof t !== 'string') return null; const [b, s] = t.split('.'); if (!b || !s) return null; const e = crypto.createHmac('sha256', SECRET()).update(b).digest('base64url'); if (e.length !== s.length || !crypto.timingSafeEqual(Buffer.from(e), Buffer.from(s))) return null; try { const p = JSON.parse(Buffer.from(b, 'base64url').toString()); return p.exp > now() ? p : null; } catch (e) { return null; } }
+
+/* ---------- M-Pesa secrets: encrypted at rest (AES-256-GCM) ---------- */
+// Key = MPESA_ENC_KEY (recommended: set it in Vercel) or, if not set, derived from the Supabase service key.
+// Old plain-text values still work and are encrypted the next time that spa's data is saved.
+const MP_SECRET = ['ck', 'cs', 'pk', 'cred'], MP_TRIM = ['ck', 'cs', 'pk', 'cred', 'sc', 'till'], MASK = '••set';
+const encKey = () => crypto.createHash('sha256').update('dkspa-mp|' + (process.env.MPESA_ENC_KEY || KEY())).digest();
+function sealStr(v) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', encKey(), iv), ct = Buffer.concat([c.update(String(v), 'utf8'), c.final()]); return 'enc1:' + Buffer.concat([iv, c.getAuthTag(), ct]).toString('base64'); }
+function openStr(v) { if (typeof v !== 'string' || !v.startsWith('enc1:')) return v; try { const b = Buffer.from(v.slice(5), 'base64'), d = crypto.createDecipheriv('aes-256-gcm', encKey(), b.subarray(0, 12)); d.setAuthTag(b.subarray(12, 28)); return Buffer.concat([d.update(b.subarray(28)), d.final()]).toString('utf8'); } catch (e) { console.error('mp decrypt failed'); return ''; } }
+function sealMp(n, o) { if (!n || typeof n !== 'object') return n; const out = { ...n }; for (const k of MP_TRIM) { let v = out[k]; if (typeof v !== 'string') continue; v = v.trim(); if (MP_SECRET.includes(k)) { if (v.startsWith('••')) v = (o && o[k]) || ''; if (v && !v.startsWith('enc1:')) v = sealStr(v); } out[k] = v; } return out; }
+function openMp(c) { const out = { ...(c || {}) }; for (const k of MP_SECRET) if (out[k]) out[k] = openStr(out[k]); return out; }
+function maskMp(o) { if (o && o.mp) MP_SECRET.forEach(k => { if (o.mp[k]) o.mp[k] = MASK; }); return o; }
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const b32enc = buf => { let bits = '', o = ''; for (const b of buf) bits += b.toString(2).padStart(8, '0'); for (let i = 0; i < bits.length; i += 5) o += B32[parseInt(bits.slice(i, i + 5).padEnd(5, '0'), 2)]; return o; };
+const b32dec = s => { let bits = ''; for (const c of s) bits += B32.indexOf(c).toString(2).padStart(5, '0'); const o = []; for (let i = 0; i + 8 <= bits.length; i += 8) o.push(parseInt(bits.slice(i, i + 8), 2)); return Buffer.from(o); };
+function totp(sec, t) { const c = Math.floor(t / 30000), b = Buffer.alloc(8); b.writeBigUInt64BE(BigInt(c)); const h = crypto.createHmac('sha1', b32dec(sec)).update(b).digest(), o = h[19] & 15; return String(((h[o] & 127) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3]) % 1e6).padStart(6, '0'); }
+const totpOk = (sec, code) => [-1, 0, 1].some(d => totp(sec, now() + d * 30000) === String(code || '').replace(/\s/g, ''));
+const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
+const pwBad = p => (typeof p !== 'string' || p.length < 8 || !/[a-zA-Z]/.test(p) || !/\d/.test(p)) ? 'Use 8 or more characters with letters and numbers.' : (['password1', '12345678a', 'qwerty123', 'password123', 'admin1234'].includes(p.toLowerCase()) ? 'That password is too common.' : '');
+
+/* ---------- rate limiting (kv counters) ---------- */
+async function rlCheck(key, max, win) { const o = (await kget('rl:' + key)) || { h: [] }; o.h = o.h.filter(t => now() - t < win); return { key, o, max, blocked: o.h.length >= max, retry: o.h.length >= max ? Math.max(1, Math.ceil((o.h[0] + win - now()) / 1000)) : 0, left: Math.max(0, max - o.h.length) }; }
+const rlHit = async s => { s.o.h.push(now()); s.left = Math.max(0, s.left - 1); await kput('rl:' + s.key, s.o); };
+const rlClear = s => kdel('rl:' + s.key);
+
+/* ---------- misc ---------- */
+async function mail(to, subject, html) { const k = process.env.RESEND_API_KEY; if (!k || !to) return; try { await fetch('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + k }, body: JSON.stringify({ from: process.env.MAIL_FROM || 'DK SPA POS <onboarding@resend.dev>', to: [to], subject, html }) }); } catch (e) { } }
+const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function audit(tid, e, a) { try { const k = 'aud:' + (tid || 'master'), o = (await kget(k)) || { l: [] }; o.l.unshift({ t: new Date().toISOString(), e, a }); o.l.length = Math.min(o.l.length, 100); await kput(k, o); } catch (x) { } }
+const strip = d => { (d.users || []).forEach(u => { delete u.pw; }); (d.reqs || []).forEach(r => { delete r.pw; }); return d; };
+const WA = ['sales', 'bookings', 'clients', 'expenses', 'products', 'tasks', 'closes', 'log', 'seq', 'otps'];
+const UNION = ['sales', 'bookings', 'clients', 'expenses', 'tasks', 'pays', 'leads', 'reqs', 'tenants', 'notifs', 'otps'];
+const MGR_BLOCK = ['plan', 'tenants', 'reqs', 'pays', 'leads', 'snaps', 'notifs'];
+const union = (s, c) => { const m = new Map(); (s || []).forEach(x => m.set(x.id, x)); const out = (c || []).map(x => ({ ...(m.get(x.id) || {}), ...x })); const seen = new Set(out.map(x => x.id)); (s || []).forEach(x => { if (!seen.has(x.id)) out.push(x); }); return out; };
+function applyRules(role, S, C, conflict) {
+  const M = { ...S }, pf = role === 'platform', mg = role === 'manager';
+  for (const k of Object.keys(C)) {
+    if (k === 'users') { if (mg) M.users = (C.users || []).filter(u => u.role !== 'platform'); continue; }
+    if (!pf && !mg && !WA.includes(k)) continue; if (mg && MGR_BLOCK.includes(k)) continue; M[k] = C[k];
+  }
+  if (conflict) {
+    for (const k of UNION) if (k in M && (pf || mg ? !(mg && MGR_BLOCK.includes(k)) : WA.includes(k))) M[k] = union(S[k], C[k]);
+    if (WA.includes('log') || pf) { const seen = new Set((C.log || []).map(x => x.t + '|' + x.u + '|' + x.a)); M.log = [...(C.log || []), ...(S.log || []).filter(x => !seen.has(x.t + '|' + x.u + '|' + x.a))].slice(0, 3000); }
+    M.closes = { ...(S.closes || {}), ...(C.closes || {}) };
+  }
+  M.seq = Math.max(+S.seq || 0, +C.seq || 0); if (M.mp) M.mp = sealMp(M.mp, S.mp); return strip(M);
 }
-const op=a=>a.map(x=>[x.id,x.name]),sOp=()=>D.services.map(s=>[s.id,`${s.name} (${m(s.price)})`]);
-const PAY=['Cash','M-Pesa','Card','Bank'].map(x=>[x,x]);
-function addBooking(){
- if(!D.services.length||!D.staff.length)return alert('Add a service and a staff member first.');
- form('New booking',[{k:'cl',l:'Client'},{k:'ph',l:'Phone'},{k:'svc',l:'Service',o:sOp()},{k:'st',l:'Staff',o:op(D.staff)},{k:'date',l:'Date',t:'date',v:td()},{k:'time',l:'Time',t:'time',v:'10:00'}],v=>{
-  if(!v.cl||!v.date||!v.time)return 'Enter a client name, date and time.';
-  const nb={svc:v.svc,st:v.st,date:v.date,time:v.time},s=mins(v.time),e=s+dur(nb);
-  const c=D.bookings.find(b=>b.status!=='cancelled'&&b.st===v.st&&b.date===v.date&&s<mins(b.time)+dur(b)&&mins(b.time)<e);
-  if(c)return `${by(D.staff,v.st).name} is already booked at ${c.time}. Pick another time or staff member.`;
-  let cl=D.clients.find(x=>x.name.toLowerCase()===v.cl.toLowerCase());if(!cl){cl={id:U(),name:v.cl,phone:v.ph,notes:''};D.clients.push(cl)}
-  D.bookings.push({id:U(),cl:cl.id,...nb,status:'booked',by:cur.name});lg('Booking: '+v.cl+' '+v.date+' '+v.time)})}
-const saleF=(p,pm)=>[{k:'amt',l:'Amount',t:'number',v:p},{k:'disc',l:'Discount',t:'number',v:0},{k:'tip',l:'Tips',t:'number',v:0},{k:'pm',l:'Method',o:PAY,v:pm},{k:'ref',l:'M-Pesa / card reference (required for M-Pesa)'},{k:'ap',l:'Approval code (manager password, only if discount)',t:'password'}];
-function chk(v){if(!(+v.amt>0))return 'Enter the amount.';
- if(v.pm==='M-Pesa'){if(!v.ref)return 'Enter the M-Pesa receipt code.';if(D.sales.some(s=>s.ref&&s.ref.toUpperCase()===v.ref.toUpperCase()))return 'That M-Pesa code is already recorded.'}
- if(+v.disc>0&&!can('users')&&!D.users.some(u=>u.perms.includes('users')&&u.pw===v.ap))return 'A discount needs a manager approval code.';return ''}
-function mk(b,v){const s={id:U(),rc:'RC-'+String(++D.seq).padStart(5,'0'),date:b.date,cl:b.cl||'',svc:b.svc,st:b.st,amount:Math.max(0,(+v.amt||0)-(+v.disc||0)),disc:+v.disc||0,tip:+v.tip||0,pm:v.pm,ref:v.ref,by:cur.name,tm:new Date().toTimeString().slice(0,5)};D.sales.push(s);lg(`Sale ${s.rc} ${m(s.amount)} ${s.pm}`+(s.disc>=0.2*(+v.amt)&&s.disc?' ALERT: discount ≥20%':''))}
-function pay(id){const b=D.bookings.find(x=>x.id===id);form('Complete',saleF(by(D.services,b.svc).price),v=>{const e=chk(v);if(e)return e;b.status='completed';mk(b,v);setTimeout(()=>sendMsg(b.id,'thx'),80)})}
-function addSale(pm){form('Walk-in sale',[{k:'svc',l:'Service',o:sOp()},{k:'st',l:'Staff',o:op(D.staff)},...saleF('',pm)],v=>{if(!v.amt)v.amt=by(D.services,v.svc).price;const e=chk(v);if(e)return e;mk({date:td(),svc:v.svc,st:v.st},v)})}
-function voidSale(id){form('Void sale',[{k:'r',l:'Reason (required)'}],v=>{if(!v.r)return 'Enter a reason.';const s=D.sales.find(x=>x.id===id);s.void={r:v.r,by:cur.name};lg(`VOID ${s.rc}: ${v.r}`)})}
-function addExp(){form('Add expense',[{k:'cat',l:'Category',o:['Rent','Products & supplies','Salaries','Utilities','Marketing','Repairs','Licences & tax','Other'].map(x=>[x,x])},{k:'note',l:'Note'},{k:'amt',l:'Amount',t:'number'},{k:'pm',l:'Method',o:PAY},{k:'date',l:'Date',t:'date',v:td()}],v=>{if(!+v.amt)return 'Enter an amount.';D.expenses.push({id:U(),cat:v.cat,note:v.note,amount:+v.amt,pm:v.pm,date:v.date});lg('Expense '+v.cat+' '+m(+v.amt))})}
-function addCli(){form('New client',[{k:'n',l:'Name'},{k:'p',l:'Phone'},{k:'no',l:'Notes (allergies, preferences)'},{k:'oi',l:'Promotions',t:'chk',o:[['y','Client agreed to WhatsApp promotions']],v:[]}],v=>{if(!v.n)return 'Enter a name.';D.clients.push({id:U(),name:v.n,phone:v.p,notes:v.no,oi:v.oi.length?1:0});lg('Client added: '+v.n)})}
-function addSvc(){form('Service',[{k:'n',l:'Name'},{k:'c',l:'Category',o:['Barber','Salon','Spa','Other'].map(x=>[x,x])},{k:'p',l:'Price',t:'number'},{k:'d',l:'Duration (min)',t:'number',v:30}],v=>{if(!v.n)return 'Enter a name.';D.services.push({id:U(),name:v.n,cat:v.c,price:+v.p||0,dur:+v.d||30})})}
-function addStaff(){form('Staff',[{k:'n',l:'Name'},{k:'r',l:'Role'},{k:'mo',l:'Pay model',o:[['commission','Commission'],['salary','Salary'],['hybrid','Base + commission'],['booth','Booth rental']]},{k:'b',l:'Base pay / booth fee',t:'number',v:0},{k:'c',l:'Commission %',t:'number',v:40}],v=>{if(!v.n)return 'Enter a name.';D.staff.push({id:U(),name:v.n,role:v.r,model:v.mo,base:+v.b||0,comm:+v.c||0})})}
-function addProd(){form('Product',[{k:'n',l:'Name'},{k:'ty',l:'Type',o:[['retail','Retail (for sale)'],['backroom','Backroom (used on clients)']]},{k:'c',l:'Cost',t:'number'},{k:'p',l:'Selling price',t:'number'},{k:'s',l:'Stock',t:'number',v:0},{k:'r',l:'Reorder level',t:'number',v:3}],v=>{if(!v.n)return 'Enter a name.';D.products.push({id:U(),name:v.n,type:v.ty,cost:+v.c||0,price:+v.p||0,stock:+v.s||0,re:+v.r||0})})}
-function adj(id){form('Stock',[{k:'q',l:'Change (+ received / − used)',v:'1'}],v=>{const n=+v.q;if(!n)return 'Enter a number.';const p=D.products.find(x=>x.id===id);if(p.stock+n<0)return 'Stock cannot go below zero.';p.stock+=n;lg(`Stock ${p.name} ${n>0?'+':''}${n}`)})}
-function addTask(){form('New task',[{k:'t',l:'Task'},{k:'u',l:'Assigned to',o:op(D.users.filter(u=>u.role!=='platform'))},{k:'d',l:'Due',t:'date',v:td()}],v=>{if(!v.t)return 'Enter the task.';D.tasks.push({id:U(),title:v.t,to:v.u,due:v.d,status:'open'})})}
-function editUser(id){const u=D.users.find(x=>x.id===id)||{role:'staff',perms:['dash','book','pos','tasks']};
- form(id?'Edit':'Add',[{k:'n',l:'Name',v:u.name},{k:'e',l:'Email address',t:'email',v:u.email},{k:'p',l:'Password (8+ characters)',v:u.pw},{k:'r',l:'Role',o:[['manager','Manager'],['reception','Reception'],['staff','Staff']],v:u.role},{k:'pm',l:'Rights',t:'chk',o:ALL.map(a=>[a,t(NAMES[a])]),v:u.perms}],v=>{
-  if(!v.n||!v.e.includes('@')||v.p.length<8)return 'Enter a name, a valid email and a password of 8+ characters.';
-  if(D.users.some(x=>x.id!==id&&x.email.toLowerCase()===v.e.toLowerCase()))return 'That email is already used.';
-  const o={name:v.n,email:v.e,pw:v.p,role:v.r,perms:v.pm};id?Object.assign(u,o):D.users.push({id:U(),...o});lg('User saved: '+v.n)})}
-function plat(){const p=D.plan;form('Platform settings',[{k:'b',l:'Business name',v:D.biz},{k:'a',l:'Brand colour',t:'color',v:D.accent},{k:'f',l:'Monthly fee',t:'number',v:p.fee},{k:'su',l:'Setup fee',t:'number',v:p.setup},{k:'kr',l:'KRA PIN (optional, eTIMS)',v:D.kra},{k:'due',l:'Next payment due',t:'date',v:p.due},{k:'s',l:'Status',o:[['active','Active'],['suspended','Suspended']],v:p.status},{k:'n',l:'Agreement notes',v:p.note},{k:'w',l:'Spa WhatsApp number (e.g. 2547…)',v:D.wa},{k:'mo',l:'Enabled modules',t:'chk',o:[['inv','Inventory'],['tasks','Tasks'],['close','Daily close']],v:Object.keys(D.mods).filter(k=>D.mods[k])}],v=>{
- if(v.w&&!ph254(v.w))return 'Enter a valid WhatsApp number.';D.wa=ph254(v.w);D.biz=v.b||D.biz;D.accent=v.a;p.fee=+v.f||0;p.setup=+v.su||0;D.kra=v.kr.toUpperCase();p.due=v.due;p.status=v.s;p.note=v.n;D.mods={inv:0,tasks:0,close:0};v.mo.forEach(k=>D.mods[k]=1);lg('Platform settings saved')})}
-function daraja(){const c=D.mp;form('M-Pesa Daraja settings',[{k:'env',l:'Environment',o:[['sandbox','Sandbox'],['production','Production']],v:c.env},{k:'ck',l:'Consumer key',t:'password',v:c.ck},{k:'cs',l:'Consumer secret',t:'password',v:c.cs},{k:'tt',l:'Transaction type',o:[['CustomerPayBillOnline','Paybill (CustomerPayBillOnline)'],['CustomerBuyGoodsOnline','Till (CustomerBuyGoodsOnline)']],v:c.tt},{k:'sc',l:'Business shortcode (Paybill / store no.)',v:c.sc},{k:'till',l:'Till number (PartyB for Till)',v:c.till},{k:'pk',l:'Lipa na M-Pesa passkey',t:'password',v:c.pk},{k:'cb',l:'STK callback URL (https)',v:c.cb},{k:'ar',l:'Account reference',v:c.ar},{k:'td',l:'Transaction description',v:c.td},{k:'init',l:'Initiator name (B2C / reversal)',v:c.init},{k:'cred',l:'Security credential',t:'password',v:c.cred},{k:'res',l:'Result URL',v:c.res},{k:'to',l:'Queue timeout URL',v:c.to},{k:'conf',l:'C2B confirmation URL',v:c.conf},{k:'val',l:'C2B validation URL',v:c.val}],v=>{
- if(v.cb&&!v.cb.startsWith('https://'))return 'Callback URL must start with https://';Object.assign(c,v);lg('Daraja settings changed')})}
-const nx=b=>b.status==='completed'?'thx':!(b.sent&&b.sent.conf)?'conf':'rem';
-function demoAs(i){cur=D.users[i];view='dash';cm();render()}
-function exitDemo(){location.hash='';location.reload()}
-function demo(){$('at').value='I’d like a haircut tomorrow at 3pm';ask();$('bn').value='Demo Client';$('bp').value='0712345678'}
-function rimg(f,mx,ty,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL(ty,.75))};i.onerror=()=>cb('');i.src=r.result};r.readAsDataURL(f)}
-function addImgs(fs){const l=[...fs].slice(0,6);let n=l.length;l.forEach(f=>rimg(f,800,'image/jpeg',d=>{if(d&&D.imgs.length<12)D.imgs.push(d);if(!--n){save();render()}}))}
-const ADMIN_WA='254780490437',ADMIN_EM='dkglobaltech@gmail.com';/* platform admin WhatsApp, e.g. 2547XXXXXXXX */
-function signup(){return `<div class="sk lw">${LOGOT(52)}<div class="lc"><h2>Create your spa account</h2><form id="sf"><label><b>*</b>Spa name</label><input id="sn"><label><b>*</b>Owner / manager name</label><input id="sw2"><label><b>*</b>Email address</label><input id="se" type="email"><label><b>*</b>Phone (07…)</label><input id="sp2" inputmode="tel"><label><b>*</b>Password (8+ characters)</label><input id="sw" type="password" autocomplete="new-password"><label>Spa logo (optional)</label><input id="sl" type="file" accept="image/*"><label>KRA PIN (optional, only if you need eTIMS receipts)</label><input id="sk2" placeholder="e.g. A123456789Z"><label class="ck"><input type="checkbox" id="sc"> I agree that DK Global Tech stores my spa’s data to run this service.</label><div class="err" id="serr"></div><button class="lb">Request account</button><a onclick="scr='login';render()" style="display:block;text-align:center">← Back to login</a></form></div></div>`}
-function bindSignup(){$('sf').onsubmit=e=>{e.preventDefault();const g=i=>$(i).value.trim(),em=g('se').toLowerCase(),pin=g('sk2').toUpperCase(),er=$('serr');
- if(!g('sn')||!g('sw2')||!em.includes('@')||!ph254(g('sp2'))||g('sw').length<8)return er.textContent='Fill every * field: valid email, phone and a password of 8+ characters.';
- if(pin&&!/^[AP]\d{9}[A-Z]$/.test(pin))return er.textContent='KRA PIN looks wrong (e.g. A123456789Z). Fix it or leave it empty.';
- if(!$('sc').checked)return er.textContent='Please tick the agreement box.';
- if(D.reqs.some(x=>x.email===em)||D.users.some(u=>u.email.toLowerCase()===em))return er.textContent='That email is already registered.';
- const done=lo=>{D.reqs.push({id:U(),spa:g('sn'),owner:g('sw2'),email:em,phone:ph254(g('sp2')),pw:g('sw'),pin,logo:lo||'',status:'pending',agr:'',date:td()});save();$('sf').innerHTML='<p style="padding:8px 0">Thank you! DK Global Tech will review your request and share the agreement and pricing on WhatsApp. You can log in once approved.</p>'+(ADMIN_WA?`<a class="btn" style="text-decoration:none;display:block;text-align:center;margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('New DK SPA POS account request: '+g('sn')+', '+g('sw2')+', '+g('sp2'))}">Notify DK Global Tech on WhatsApp</a>`:'')+`<a class="btn g" style="text-decoration:none;display:block;text-align:center;margin-bottom:10px;color:#111" href="mailto:${ADMIN_EM}?subject=${encodeURIComponent('New DK SPA POS account request: '+g('sn'))}&body=${encodeURIComponent('Spa: '+g('sn')+'\nOwner: '+g('sw2')+'\nPhone: '+g('sp2')+'\nEmail: '+em)}">Or notify by email</a>`+'<a onclick="scr=\'land\';render()">← Home</a>'};
- const f=$('sl').files[0];f?rimg(f,256,'image/png',done):done('')}}
-const pendBanner=()=>{const n=cur.role==='platform'?D.reqs.filter(x=>x.status==='pending').length:0;return n?`<div class="pan" style="border-color:var(--ac)"><b>🔔 ${n} new account request(s) waiting for approval.</b> <button class="btn s" onclick="view='plat';render()">Review</button></div>`:''};
-const reqPanel=()=>`<div class="pan"><h2>Account requests</h2>${tb(['Spa','Owner','Phone','KRA PIN','Agreement','Status',''],D.reqs.map(q=>[esc(q.spa),esc(q.owner),esc(q.phone),esc(q.pin)||'—',q.agr||'—',`<span class="bdg ${q.status==='approved'?'ok':q.status==='rejected'?'bad':'low'}">${q.status}</span>`,q.status==='approved'?'':`<button class="btn g s" onclick="agr('${q.id}')">Agreement</button> <button class="btn s" onclick="appr('${q.id}')">Approve</button> <button class="btn d s" onclick="rej('${q.id}')">Reject</button>`]),'No requests yet. Spas create accounts from the login page.')}</div>`;
-function agr(id){const q=D.reqs.find(x=>x.id===id),p=D.plan,tx=`Hello ${q.owner}, thank you for choosing DK SPA POS for ${q.spa}.\nSetup fee (once): ${m(p.setup)}\nMonthly subscription: ${m(p.fee)}\nYour data stays yours: we process it only to run the system, and you can export it on request. Reply "AGREED" to confirm and we will activate your account.`;
- $('md').innerHTML=`<form><h2 style="margin:0;font-family:Fraunces,serif">Agreement · ${esc(q.spa)}</h2><pre>${esc(tx)}</pre><p class="empty">Have a lawyer review the full agreement before use.</p><div class="row"><button type="button" class="btn g" onclick="cm()">Close</button><a class="btn g" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${q.phone}?text=${encodeURIComponent(tx)}" onclick="qag('${id}','sent')">Share on WhatsApp</a><button type="button" class="btn" onclick="qag('${id}','signed');cm()">Mark signed</button></div></form>`;$('md').classList.add('on');$('md').querySelector('form').onsubmit=e=>e.preventDefault()}
-function qag(id,st){const q=D.reqs.find(x=>x.id===id);if(q.agr!=='signed')q.agr=st;lg(`Agreement ${st}: ${q.spa}`);save();render()}
-function appr(id){const q=D.reqs.find(x=>x.id===id);if(q.agr!=='signed')return alert('Share the agreement and mark it signed first.');D.users.push({id:U(),name:q.owner,email:q.email,pw:q.pw,role:'manager',perms:ALL.slice()});D.biz=q.spa;if(q.logo)D.logo=q.logo;if(q.pin)D.kra=q.pin;q.status='approved';lg('Account approved: '+q.spa);save();render()}
-function rej(id){if(!confirm('Reject this request?'))return;D.reqs.find(x=>x.id===id).status='rejected';lg('Account rejected');save();render()}
-const QT=['Every client who walks in is a chance to make someone’s day better.','Small details done well build a great reputation.','Your skill is your brand. Show it today.','A great cut, a calm massage and a kind word: that is how loyalty is built.','Start with a smile and the day will follow.','A clean station and a clear mind make happy clients.','Progress, not perfection, one client at a time.','Great service is remembered long after the price is forgotten.','Today is a fresh page. Make it a good one.','Be on time, be kind, be excellent.'];
-function greet(){const h=new Date().getHours(),T=td(),n=String(cur.name).split(' ')[0],sw=D.lang==='sw',g=sw?(h<12?'Habari za asubuhi':h<17?'Habari za mchana':'Habari za jioni'):(h<12?'Good morning':h<17?'Good afternoon':'Good evening'),q=QT[(Math.floor(Date.now()/864e5)+cur.name.length)%QT.length],
- bt=D.bookings.filter(b=>b.date===T&&b.status==='booked').sort((a,b)=>a.time.localeCompare(b.time)),tm=D.bookings.filter(b=>b.date===addD(T,1)&&b.status==='booked'&&!(b.sent&&b.sent.rem)).length,on=D.bookings.filter(b=>b.src==='online'&&b.status==='booked'&&!(b.sent&&b.sent.conf)).length,
- tk=D.tasks.filter(x=>x.status==='open'&&(can('users')?x.due<=T:x.to===cur.id)),lo=can('inv')&&D.mods.inv?D.products.filter(p=>p.stock<=p.re).length:0,
- P=[bt.length?`${bt.length} appointment(s) today. Next: ${esc(by(D.clients,bt[0].cl).name)} at ${bt[0].time} (${esc(by(D.services,bt[0].svc).name)})`:'No appointments booked yet today. A good moment to message your regulars.',on?`${on} online booking(s) to confirm on WhatsApp`:'',tm?`${tm} client(s) booked tomorrow still need a reminder`:'',tk.length?`${tk.length} task(s) for you: ${esc(tk.slice(0,2).map(x=>x.title).join(', '))}`:'',lo?`${lo} product(s) to reorder`:'',D.closes[T]?'':'Close the day tonight so the cash matches'].filter(Boolean);
- return `<h2 style="margin:0 0 4px">${g}, ${esc(n)}! 👋</h2><p style="margin:0 0 10px;color:var(--mu)">Wishing you a wonderful day at ${esc(D.biz)}.</p><p style="font:600 17px Fraunces,serif;margin:0 0 12px">“${q}”</p><b>Your plan for today</b><ul style="margin:6px 0 0;padding-left:20px">${P.map(x=>`<li>${x}</li>`).join('')}</ul>`}
-function welcome(){$('md').innerHTML=`<form>${greet()}<div class="row"><button class="btn" type="button" onclick="cm()">Start my day</button></div></form>`;$('md').classList.add('on');$('md').querySelector('form').onsubmit=e=>{e.preventDefault();cm()}}
-let au='';
-const trail=s=>{const us=D.users.filter(u=>u.role!=='platform'||cur.role==='platform'),L=D.log.filter(x=>inPer(x.d||td())),Lu=au?L.filter(x=>x.u===au):L,
- sm=us.map(u=>{const l=L.filter(x=>x.u===u.name),li=l.filter(x=>x.a==='Login');return [esc(u.name),u.role,li.length,l.length,s.filter(x=>x.by===u.name).length,li[0]?li[0].t:'—']});
- return `<div class="pan"><h2>Customers served · timeline</h2>${tb(['Date','Time','Staff','Customer','Service','Amount','Recorded by'],[...s].sort((a,b)=>(b.date+(b.tm||'')).localeCompare(a.date+(a.tm||''))).map(x=>[x.date,x.tm||'—',esc(by(D.staff,x.st).name),esc(by(D.clients,x.cl).name==='—'?'Walk-in':by(D.clients,x.cl).name),esc(by(D.services,x.svc).name),m(x.amount),esc(x.by||'—')]),'No customers served in this period.')}</div><div class="pan"><h2>Team activity</h2>${tb(['User','Role','Logins','Actions','Sales recorded','Last login'],sm,'')}</div><div class="pan"><div class="top"><h2>Activity trail</h2><select style="width:auto" onchange="au=this.value;render()"><option value="">Everyone</option>${us.map(u=>`<option ${au===u.name?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>${tb(['When','User','What happened'],Lu.slice(0,150).map(x=>[x.t,esc(x.u),esc(x.a)]),'No activity in this period.')}</div>`};
-const stat=(id,s)=>{const b=D.bookings.find(b=>b.id===id);b.status=s;lg(`Booking ${s}: ${by(D.clients,b.cl).name}`);save();render()};
-const del=(k,id)=>{if(confirm('Delete this record?')){const o=D[k].find(x=>x.id===id)||{};lg('Deleted '+k+': '+(o.name||o.title||o.note||o.cat||''));D[k]=D[k].filter(x=>x.id!==id);save();render()}};
-const pr=()=>`<select onchange="per=this.value;render()" style="width:auto">${[['today','Today'],['week','Last 7 days'],['month','This month'],['all','All time']].map(o=>`<option value="${o[0]}" ${per===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`;
-const dl=(k,id)=>`<button class="btn d s" onclick="del('${k}','${id}')">${t('Delete')}</button>`;
-const head=(h,b)=>`<div class="top"><h1>${t(h)}</h1><div>${b||''}</div></div>`;
-const grp=(l,f)=>{const o={};l.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+x.amount});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
-const comm=(s_,s)=>(['commission','hybrid'].includes(s_.model)?sum(s.filter(x=>x.st===s_.id))*s_.comm/100:0)+(['salary','hybrid'].includes(s_.model)?s_.base:0);
-function slides(){const nb=D.bookings.filter(b=>b.src==='online'&&b.status==='booked'&&!(b.sent&&b.sent.conf)).length,T=td(),mo=SL().filter(s=>s.date.slice(0,7)===T.slice(0,7)),g=grp(mo,x=>by(D.services,x.svc).name),low=D.products.filter(p=>p.stock<=p.re).length,vo=D.sales.filter(x=>x.void).length,hd=mo.filter(x=>x.disc&&x.disc>=0.2*(x.amount+x.disc)).length;
- return [g[0]?`Top service this month: ${g[0][0]}`:'Log your first sale to see your top service.',low?`${low} product(s) at or below reorder level`:'Stock levels look healthy.',`${D.tasks.filter(x=>x.status==='open').length} open task(s) for the team`,vo||hd?`Alerts: ${vo} voided sale(s), ${hd} large discount(s)`:'No voids or large discounts. Well done.',nb?`${nb} online booking(s) waiting for confirmation`:'No new online bookings.','Close the day every day, even when you’re tired.']}
-const V={
-dash(){const T=td(),sl=SL(),ms=sl.filter(s=>s.date.slice(0,7)===T.slice(0,7)),me=D.expenses.filter(s=>s.date.slice(0,7)===T.slice(0,7)),days=[...Array(7)].map((_,i)=>addD(T,i-6)),tot=days.map(d=>sum(sl.filter(s=>s.date===d))),mx=Math.max(...tot,1);
- const up=D.bookings.filter(b=>b.status==='booked'&&b.date>=T).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,6);
- return `${pendBanner()}${head('Dashboard',can('book')?`<button class="btn" onclick="addBooking()">${t('New booking')}</button>`:'')}<div class="pan">${greet()}</div><div class="car"><p id="cp"></p><span id="cd"></span></div>
- <div class="kpis"><div class="kpi"><small>${t('Today’s revenue')}</small><span class="num">${m(sum(sl.filter(s=>s.date===T)))}</span></div><div class="kpi"><small>${t('Bookings today')}</small><span class="num">${D.bookings.filter(b=>b.date===T&&b.status!=='cancelled').length}</span></div><div class="kpi"><small>${t('Month revenue')}</small><span class="num">${m(sum(ms))}</span></div><div class="kpi"><small>${t('Month profit')}</small><span class="num" style="color:${sum(ms)-sum(me)<0?'var(--bad)':'var(--ok)'}">${m(sum(ms)-sum(me))}</span></div></div>
- <div class="grid2"><div class="pan"><h2>Last 7 days</h2><div class="bars">${days.map((d,i)=>`<div><b style="height:${tot[i]/mx*100}%" title="${m(tot[i])}"></b>${new Date(d+'T12:00').toLocaleDateString(D.lang==='sw'?'sw':'en',{weekday:'short'})}</div>`).join('')}</div></div>
- <div class="pan"><h2>${t('Upcoming appointments')}</h2>${tb(['Time','Client','Service'],up.map(b=>[b.date.slice(5)+' '+b.time,esc(by(D.clients,b.cl).name),esc(by(D.services,b.svc).name)]),'No upcoming bookings yet.')}</div></div>`},
-book(){const l=[...D.bookings].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
- return head('Bookings',`<button class="btn" onclick="addBooking()">${t('New booking')}</button>`)+`<div class="pan">${tb(['Date','Time','Client','Service','Staff','Status',''],l.map(b=>[b.date,b.time,esc(by(D.clients,b.cl).name),esc(by(D.services,b.svc).name),esc(by(D.staff,b.st).name),`<span class="bdg ${b.status}">${b.status}</span>`,b.status==='booked'?`<button class="btn s" onclick="pay('${b.id}')">${t('Complete')}</button> <button class="btn g s" onclick="stat('${b.id}','cancelled')">${t('Cancel')}</button>`:'']),'No bookings yet. Add the first one.')}</div>`},
-pos(){const l=[...D.sales].reverse().filter(s=>inPer(s.date)),ok=l.filter(x=>!x.void);
- return head('Sales',pr()+` <button class="btn" onclick="addSale()">${t('Walk-in sale')}</button>`)+`<div class="kpis"><div class="kpi"><small>${t('Revenue')}</small><span class="num">${m(sum(ok))}</span></div><div class="kpi"><small>${t('Tips')}</small><span class="num">${m(ok.reduce((a,x)=>a+x.tip,0))}</span></div><div class="kpi"><small>${t('Discount')}</small><span class="num">${m(ok.reduce((a,x)=>a+x.disc,0))}</span></div></div><div class="pan">${tb(['Receipt','Date','Client','Service','Staff','Method','Amount','Status',''],l.map(s=>[s.rc,s.date,esc(by(D.clients,s.cl).name==='—'?'Walk-in':by(D.clients,s.cl).name),esc(by(D.services,s.svc).name),esc(by(D.staff,s.st).name),s.pm+(s.ref?' '+esc(s.ref):''),m(s.amount),s.void?`<span class="bdg void" title="${esc(s.void.r)}">void</span>`:'<span class="bdg ok">paid</span>',!s.void&&can('users')?`<button class="btn d s" onclick="voidSale('${s.id}')">${t('Void')}</button>`:'']),'No sales in this period.')}</div>`},
-cli(){return head('Clients',`<button class="btn" onclick="addCli()">${t('New client')}</button>`)+`<div class="pan">${tb(['Name','Phone','Visits','Total spent','Notes',''],D.clients.map(c=>{const s=SL().filter(x=>x.cl===c.id);return [esc(c.name),esc(c.phone),s.length,m(sum(s)),esc(c.notes),dl('clients',c.id)]}),'No clients yet. They’re added when you book.')}</div>`},
-svc(){return head('Services & staff')+`<div class="pan"><div class="top"><h2>Services</h2><button class="btn s" onclick="addSvc()">${t('Add')}</button></div>${tb(['Service','Category','Duration','Price',''],D.services.map(s=>[esc(s.name),s.cat,s.dur+' min',m(s.price),dl('services',s.id)]),'No services.')}</div><div class="pan"><div class="top"><h2>${t('Staff')}</h2><button class="btn s" onclick="addStaff()">${t('Add')}</button></div>${tb(['Name','Role','Pay model','Base','Commission',''],D.staff.map(s=>[esc(s.name),esc(s.role),s.model,m(s.base),s.comm+'%',dl('staff',s.id)]),'No staff.')}</div>`},
-exp(){const l=[...D.expenses].sort((a,b)=>b.date.localeCompare(a.date)).filter(e=>inPer(e.date));
- return head('Expenses',pr()+` <button class="btn" onclick="addExp()">${t('Add expense')}</button>`)+`<div class="kpis"><div class="kpi"><small>${t('Expenses')}</small><span class="num">${m(sum(l))}</span></div></div><div class="pan">${tb(['Date','Category','Note','Method','Amount',''],l.map(e=>[e.date,e.cat,esc(e.note),e.pm||'',m(e.amount),dl('expenses',e.id)]),'No expenses in this period.')}</div>`},
-inv(){return head('Inventory',`<button class="btn" onclick="addProd()">${t('Add')}</button>`)+`<div class="pan">${tb(['Name','Type','Cost','Price','Stock','Status',''],D.products.map(p=>[esc(p.name),p.type,m(p.cost),p.type==='retail'?m(p.price):'—',p.stock,p.stock<=p.re?'<span class="bdg low">reorder</span>':'<span class="bdg ok">ok</span>',`<button class="btn g s" onclick="adj('${p.id}')">±</button> `+dl('products',p.id)]),'No products yet. Add retail and backroom items with a reorder level.')}</div>`},
-tasks(){const l=D.tasks.filter(x=>can('users')||x.to===cur.id);
- return head('Tasks',can('users')?`<button class="btn" onclick="addTask()">${t('New task')}</button>`:'')+`<div class="pan">${tb(['Task','Assigned to','Due','Status',''],l.map(x=>[esc(x.title),esc(by(D.users,x.to).name),x.due,`<span class="bdg ${x.status}">${x.status}</span>`,(x.status==='open'?`<button class="btn s" onclick="D.tasks.find(y=>y.id==='${x.id}').status='done';save();render()">${t('Done')}</button> `:'')+(can('users')?dl('tasks',x.id):'')]),'No tasks assigned.')}</div>`},
-close(){const T=td(),s=SL().filter(x=>x.date===T),c=D.closes[T]||{fl:0,cn:'',no:''},cs=s.filter(x=>x.pm==='Cash').reduce((a,x)=>a+x.amount+x.tip,0),ce=D.expenses.filter(x=>x.date===T&&x.pm==='Cash').reduce((a,x)=>a+x.amount,0),ex=(+c.fl||0)+cs-ce,df=c.cn===''?null:(+c.cn)-ex;
- return head('Daily close')+`<div class="pan"><h2>${T}</h2>${tb(['Method','Amount'],grp(s,x=>y.pm).map(r=>[r[0],m(r[1])]),'No sales yet today.')}
- <label>${t('Opening float')}</label><input type="number" id="cf" value="${c.fl}"><label>${t('Counted cash')}</label><input type="number" id="cc" value="${c.cn}"><label>Note</label><input id="cn" value="${esc(c.no)}">
- <p>Cash sales + tips ${m(cs)} · Cash expenses ${m(ce)}<br>${t('Expected cash')}: <b>${m(ex)}</b>${df===null?'':` · ${t('Difference')}: <b class="${df===0?'ok':'bad'}">${m(df)}</b>`}</p>
- <button class="btn" onclick="D.closes['${T}']={fl:$('cf').value,cn:$('cc').value,no:$('cn').value};lg('Daily close saved');save();render()">${t('Save')}</button></div>`},
-rep(){const s=SL().filter(x=>inPer(x.date)),e=D.expenses.filter(x=>inPer(x.date)),rev=sum(s),ex=sum(e),pc=sum(e.filter(x=>x.cat==='Products & supplies')),rent=sum(e.filter(x=>x.cat==='Rent')),fx=sum(e.filter(x=>['Rent','Salaries','Utilities'].includes(x.cat))),cd=D.staff.reduce((a,x)=>a+comm(x,s),0),n=s.length||1,ap=(rev-pc)/n,cl=D.clients.map(c=>SL().filter(x=>x.cl===c.id).length).filter(x=>x>0),rb=cl.length?cl.filter(x=>x>1).length/cl.length*100:0,pct=x=>rev?(x/rev*100).toFixed(1)+'%':'—';
- return head('Reports',pr())+`<div class="kpis"><div class="kpi"><small>Average ticket</small><span class="num">${m(rev/n)}</span></div><div class="kpi"><small>Gross margin</small><span class="num">${pct(rev-pc)}</span></div><div class="kpi"><small>Rent % of sales</small><span class="num">${pct(rent)}</span></div><div class="kpi"><small>Staff cost %</small><span class="num">${pct(cd)}</span></div><div class="kpi"><small>Break-even clients</small><span class="num">${ap>0?Math.ceil(fx/ap):'—'}</span></div><div class="kpi"><small>Rebooking rate</small><span class="num">${rb.toFixed(0)}%</span></div></div>
- <div class="grid2"><div class="pan"><h2>Profit &amp; loss</h2>${tb(['Item','Amount'],[[t('Total sales'),m(rev)],['− Cost of products',m(pc)],[t('Gross profit'),m(rev-pc)],['− Other expenses',m(ex-pc)],['<b>'+t('Net profit')+'</b>','<b>'+m(rev-ex)+'</b>']],'')}</div>
- <div class="pan"><h2>Revenue by category</h2>${tb(['Category','Amount'],grp(s,x=>by(D.services,x.svc).cat||'Other').map(r=>[r[0],m(r[1])]),'No sales yet.')}</div></div>
- <div class="grid2"><div class="pan"><h2>Payment methods</h2>${tb(['Method','Amount'],grp(s,x=>x.pm).map(r=>[r[0],m(r[1])]),'No sales yet.')}</div><div class="pan"><h2>Expenses</h2>${tb(['Category','Amount'],grp(e,x=>x.cat).map(r=>[r[0],m(r[1])]),'No expenses yet.')}</div></div>
- <div class="pan"><h2>Staff pay</h2>${tb(['Staff','Jobs','Revenue','Pay due'],D.staff.map(x=>{const q=s.filter(y=>y.st===x.id);return [esc(x.name),q.length,m(sum(q)),m(comm(x,s))]}),'No staff.')}</div>${trail(s)}`},
-camp(){const nw=D.nw||'',cs=D.clients.filter(c=>c.oi&&ph254(c.phone)).map(c=>({c,v:SL().filter(x=>x.cl===c.id).map(x=>x.date).sort().pop()||''})).sort((a,b)=>a.v.localeCompare(b.v));
- return head('Promotions')+`<div class="pan"><h2>New styles &amp; offers</h2><p class="empty" style="padding:0 0 8px">Type what is new. The assistant writes a personal WhatsApp message for each client who agreed to promotions, longest-away clients first.</p><label>What’s new</label><input id="nw" value="${esc(nw)}" placeholder="e.g. knotless braids and a new hot-stone massage"><div class="row" style="justify-content:flex-start"><button class="btn" onclick="D.nw=$('nw').value.trim();save();render()">Prepare messages</button></div></div><div class="pan"><h2>Clients (${cs.length})</h2>${tb(['Client','Last visit','Message'],cs.map(x=>{const tx=D.tpl.nw.replace(/\{(\w+)\}/g,(_,k)=>({client:String(x.c.name).split(' ')[0],biz:D.biz,news:nw})[k]??'{'+k+'}');return [esc(x.c.name),x.v||'—',nw?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${ph254(x.c.phone)}?text=${encodeURIComponent(tx)}">WhatsApp</a>`:'Type what’s new first']}),'No clients have agreed to promotions yet. Tick the box when adding a client or booking online.')}</div>`},
-web(){return head('Website',`<label class="btn" style="display:inline-block;cursor:pointer">Add images<input type="file" accept="image/*" multiple hidden onchange="addImgs(this.files)"></label> <label class="btn g" style="display:inline-block;cursor:pointer">Logo<input type="file" accept="image/*" hidden onchange="rimg(this.files[0],256,'image/png',d=>{D.logo=d;save();render()})"></label>`)+`<div class="pan"><p class="empty" style="padding:0 0 8px">Images show on your public booking page under “Our work”. Up to 12.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${D.imgs.map((x,i)=>`<div><img src="${x}" alt="" style="width:100%;border-radius:8px"><button class="btn d s" style="margin-top:4px" onclick="D.imgs.splice(${i},1);save();render()">Delete</button></div>`).join('')||'<div class="empty">No images yet.</div>'}</div></div>`},
-msg(){const l=[...D.bookings].filter(b=>b.status!=='cancelled').sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,40);
- return head('Messages',can('users')?`<button class="btn g" onclick="tplEdit()">Edit templates</button>`:'')+`<div class="pan"><h2>Smart booking from a client message</h2><p class="empty" style="padding:0 0 8px">Paste what the client wrote. The assistant picks the service, day and time, assigns a free staff member and prepares the WhatsApp confirmation.</p><label>Client name</label><input id="mn"><label>Client phone</label><input id="mp" inputmode="tel"><label>Client message</label><input id="mt" placeholder="e.g. Hi, I need a haircut tomorrow at 3pm"><div class="err" id="me"></div><button class="btn" style="margin-top:12px" onclick="smart()">Create booking</button> <button class="btn g" style="margin-top:12px" onclick="$('mn').value='Jane Wanjiru';$('mp').value='0712345678';$('mt').value='Hi, I need a haircut tomorrow at 3pm'">Demo</button></div>
- <div class="pan"><h2>Client messages</h2>${tb(['Client','Service','When','Status','Source','Send'],l.map(b=>{const c=by(D.clients,b.cl),s=b.sent||{},B=(k,n)=>`<button class="btn ${s[k]?'g':''} s" onclick="sendMsg('${b.id}','${k}')">${n}${s[k]?' ✓':''}</button>`;return [esc(c.name),esc(by(D.services,b.svc).name),b.date+' '+b.time,`<span class="bdg ${b.status}">${b.status}</span>`,b.src||'desk',`<button class="btn s" onclick="sendMsg('${b.id}','${nx(b)}')">Auto ✨</button> `+(b.status==='completed'?B('thx','Thank you'):B('conf','Confirm')+' '+B('rem','Remind'))]}),'No bookings yet.')}</div>`},
-mpesa(){const c=D.mp,need=[['Consumer key',c.ck],['Consumer secret',c.cs],['Business shortcode',c.sc],['Passkey',c.pk],['Callback URL',c.cb]].concat(c.tt==='CustomerBuyGoodsOnline'?[['Till number',c.till]]:[]);
- return head('M-Pesa')+`<div class="pan"><h2>Daraja status · ${c.env}</h2>${tb(['Setting','Status'],need.map(x=>[x[0],x[1]?'<span class="bdg ok">set</span>':'<span class="bdg bad">missing</span>']),'')}${cur.role==='platform'?'':'<p class="empty">The platform admin (DK Global Tech) completes the missing settings.</p>'}</div>
- <div class="pan"><h2>STK Push</h2><label>Customer phone (07… or 254…)</label><input id="sp" inputmode="tel"><label>Amount</label><input id="sa" type="number" min="1"><label>Account reference</label><input id="sr" value="${esc(c.ar)}"><div class="row" style="justify-content:flex-start"><button class="btn" onclick="stk()">Build STK request</button><button class="btn g" onclick="addSale('M-Pesa')">Record M-Pesa payment</button></div><pre id="so" style="display:none"></pre><p class="empty">Always confirm the receipt in the M-Pesa app or statement before recording it.</p></div>`},
-users(){return head('Team & rights',`<button class="btn" onclick="editUser()">${t('Add')}</button>`)+`<div class="pan">${tb(['Name','Email address','Role','Rights',''],D.users.filter(u=>u.role!=='platform'||cur.role==='platform').map(u=>[esc(u.name),esc(u.email),u.role,u.role==='platform'?'all':u.perms.map(p=>t(NAMES[p])).join(', '),u.role==='platform'?'':`<button class="btn g s" onclick="editUser('${u.id}')">${t('Edit')}</button> `+dl('users',u.id)]),'')}</div>`},
-log(){return head('Audit log')+`<div class="pan">${tb(['When','User','Action'],D.log.slice(0,80).map(x=>[x.t,esc(x.u),esc(x.a)]),'Nothing logged yet.')}</div>`},
-plat(){const p=D.plan;return head('Platform',`<button class="btn g" onclick="daraja()">M-Pesa Daraja</button> <button class="btn" onclick="plat()">${t('Edit')}</button>`)+`<div class="pan"><h2>DK Global Tech · ${esc(D.biz)}</h2>${tb(['Setting','Value'],[['Setup fee (once)',m(p.setup)],['Monthly fee',m(p.fee)],['Next payment due',p.due||'—'],['Status',`<span class="bdg ${p.status}">${p.status}</span>`],['Modules',Object.keys(D.mods).filter(k=>D.mods[k]).join(', ')||'none'],['Notes',esc(p.note)||'—']],'')}<p class="empty">Suspending the plan locks everyone except the platform admin.</p></div>`+reqPanel()}};
-function stk(){const c=D.mp,o=$('so');let p=$('sp').value.replace(/\D/g,'');if(p[0]==='0')p='254'+p.slice(1);else if(/^[17]\d{8}$/.test(p))p='254'+p;
- const a=Math.round(+$('sa').value),miss=!c.ck||!c.cs||!c.sc||!c.pk||!c.cb||(c.tt==='CustomerBuyGoodsOnline'&&!c.till);o.style.display='block';
- if(!/^254[17]\d{8}$/.test(p)||a<1){o.textContent='Enter a valid Safaricom number and an amount of 1 or more.';return}
- if(miss){o.textContent='Daraja settings are incomplete. Ask the platform admin to finish them.';return}
- const d=new Date(),z=n=>String(n).padStart(2,'0'),ts=''+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds()),base=c.env==='production'?'https://api.safaricom.co.ke':'https://sandbox.safaricom.co.ke';
- const body={BusinessShortCode:c.sc,Password:btoa(c.sc+c.pk+ts),Timestamp:ts,TransactionType:c.tt,Amount:a,PartyA:p,PartyB:c.tt==='CustomerBuyGoodsOnline'?c.till:c.sc,PhoneNumber:p,CallBackURL:c.cb,AccountReference:$('sr').value||c.ar,TransactionDesc:c.td};
- o.textContent=`1) GET ${base}/oauth/v1/generate?grant_type=client_credentials\n   Authorization: Basic base64(consumerKey:consumerSecret)\n\n2) POST ${base}/mpesa/stkpush/v1/processrequest\n   Authorization: Bearer <access_token>\n${JSON.stringify(body,null,2)}\n\n3) Safaricom sends the result to your callback URL. ResultCode 0 = paid; copy the MpesaReceiptNumber and click “Record M-Pesa payment”.`;lg('STK request built for '+m(a))}
-function landing(){const L=['mpesa','airtel','pesalink','etims','whatsapp','gmail','gok'],row=L.map(k=>`<img src="${IMG[k]}" alt="${k}">`).join('');
- const art=[`<svg viewBox="0 0 200 150" role="img" aria-label="Barber pole, scissors and comb"><defs><pattern id="bp" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="11" height="22" fill="#d9363e"/><rect x="11" width="11" height="22" fill="#2f5fb3"/></pattern></defs><rect x="22" y="14" width="26" height="112" rx="13" fill="url(#bp)" stroke="#fff" stroke-width="3"/><rect x="18" y="8" width="34" height="9" rx="4" fill="#c9ccd1"/><rect x="18" y="123" width="34" height="9" rx="4" fill="#c9ccd1"/><path d="M82 112L142 40M142 112L82 40" stroke="#dfe3e8" stroke-width="5" stroke-linecap="round"/><circle cx="78" cy="118" r="11" fill="none" stroke="#e8731c" stroke-width="5"/><circle cx="146" cy="118" r="11" fill="none" stroke="#e8731c" stroke-width="5"/><rect x="92" y="130" width="86" height="12" rx="3" fill="#e8731c"/>${[...Array(14)].map((_,i)=>`<path d="M${96+i*6} 142v6" stroke="#e8731c" stroke-width="2"/>`).join('')}</svg>`,
- `<svg viewBox="0 0 200 150" role="img" aria-label="Salon styling illustration"><ellipse cx="100" cy="76" rx="62" ry="66" fill="none" stroke="#d6b36a" stroke-width="5"/><circle cx="100" cy="72" r="24" fill="#e7b995"/><path d="M72 76C66 26 134 26 128 76C122 52 78 52 72 76Z" fill="#3a2418"/><path d="M128 74C146 96 128 112 140 142" fill="none" stroke="#3a2418" stroke-width="11" stroke-linecap="round" stroke-dasharray="7 3"/><path d="M76 100C70 112 76 130 66 142" fill="none" stroke="#3a2418" stroke-width="9" stroke-linecap="round" stroke-dasharray="6 3"/><path d="M82 100h36v14c0 8-8 14-18 14s-18-6-18-14z" fill="#e8731c"/></svg>`,
- `<svg viewBox="0 0 200 150" role="img" aria-label="Spa stones and lotus"><path d="M100 14C112 30 112 44 100 58C88 44 88 30 100 14Z" fill="#f2a6c0"/><path d="M100 58C84 56 70 46 68 30C84 32 96 44 100 58Z" fill="#e98aa8"/><path d="M100 58C116 56 130 46 132 30C116 32 104 44 100 58Z" fill="#e98aa8"/><ellipse cx="100" cy="128" rx="52" ry="13" fill="#5f6e6a"/><ellipse cx="100" cy="110" rx="40" ry="11" fill="#7d8c88"/><ellipse cx="100" cy="94" rx="28" ry="9" fill="#a0aeaa"/><path d="M40 142q60 10 120 0" stroke="#0e8a96" stroke-width="3" fill="none"/></svg>`];
- return `<div class="ld"><div class="sk"><svg class="city" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100V60h20V40h18v30h14V50h22v50h16V30h20v70h18V55h24V35h16v65h20V60h18V45h22v55h20V25h18v75h16V58h20v42z" fill="#050509"/></svg><header>${LOGOT(46)}<div><select onchange="D.lang=this.value;save();render()" style="width:auto;margin-right:8px"><option value="en" ${D.lang==='en'?'selected':''}>English</option><option value="sw" ${D.lang==='sw'?'selected':''}>Kiswahili</option></select><button class="btn g" style="color:#fff;border-color:#fff5;margin-right:8px" onclick="$('book').scrollIntoView({behavior:'smooth'})">${t('Book a visit')}</button><button class="btn g" style="color:#fff;border-color:#fff5;margin-right:8px" onclick="scr='signup';render()">Create account</button><button class="btn" onclick="scr='login';render()">${t('Login')}</button></div></header>
- <section class="hero">${LOGO(96)}<h1>One system for your barbershop, salon and spa</h1><p>Bookings, sales, M-Pesa, staff commission, stock and reports on one screen, with a login for every person on your team.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn lgb" onclick="$('book').scrollIntoView({behavior:'smooth'})" style="background:var(--ac);color:#1a1405">${t('Book a visit')}</button><button class="btn lgb" onclick="scr='login';render()">${t('Login to continue')}</button><button class="btn lgb" style="background:transparent;border:1px solid #fff8" onclick="location.hash='#demo';location.reload()">Try the demo</button></div><small>${t('Powered by')} DK Global Tech</small></section></div>
- <section class="sec"><h2>Every style, one counter</h2><p>Built for the way barbers, stylists and therapists really work.</p><div class="cards">${[['Barber','Fades, tapers, line-ups and beard sculpting'],['Salon','Braids, colour, treatments and blow-dry'],['Spa & massage','Massage, facials, waxing and relaxation']].map((c,i)=>`<div class="cd">${art[i]}<h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div></section>
- ${D.imgs.length?`<section class="sec"><h2>Our work</h2><div class="cards">${D.imgs.map(x=>`<div class="cd"><img src="${x}" alt="" style="width:100%;border-radius:10px"></div>`).join('')}</div></section>`:''}<section class="sec" id="book"><h2>${t('Book your visit')}</h2><p>Tell our assistant what you’d like, or fill in the form. We confirm on WhatsApp.</p><div class="bk"><div class="as"><input id="at" placeholder="e.g. I’d like a haircut tomorrow at 3pm"><button class="btn" onclick="ask()">Ask</button><button class="btn g" style="color:#fff" onclick="demo()">Demo</button></div><p id="ar" class="ar"></p><form id="bf"><select id="bs">${D.services.map(s=>`<option value="${s.id}">${esc(s.name)} (${m(s.price)})</option>`).join('')}</select><input id="bd" type="date"><input id="bt" type="time" value="10:00"><input id="bn" placeholder="Your name"><input id="bp" placeholder="Phone (07…)" inputmode="tel"><label class="ck" style="grid-column:1/-1;color:#d6dde0"><input type="checkbox" id="bc"> Send me news of new styles and offers on WhatsApp (optional)</label><small style="grid-column:1/-1;color:#a9b4b8">We use your details only to manage your booking.</small><button class="btn lgb" style="grid-column:1/-1">Book now</button></form><div id="bo"></div>${D.wa?`<p><a style="color:#7fe0a6" target="_blank" rel="noopener" href="https://wa.me/${D.wa}?text=${encodeURIComponent('Hi, I would like to book a visit at '+D.biz)}">Or chat to book on WhatsApp</a></p>`:''}</div></section>
- <section class="sec" style="padding-top:0"><div class="chips">${['Bookings','M-Pesa Daraja','Staff commission','Inventory','Daily cash-up','Reports','Roles & tasks','Audit log','English & Kiswahili'].map(x=>`<span>${x}</span>`).join('')}</div></section>
- <section class="sec" style="padding-bottom:18px"><h2>${t('Works with')}</h2></section><div class="mq"><div>${row}${row}</div></div>
- <footer><span>${t('Powered by')}</span><img src="${DKI}" alt="DK Global Tech"><b>DK Global Tech</b><span>© 2026</span></footer></div>`}
-function login(){const r=(()=>{try{return localStorage.getItem('dkspa_rem')||''}catch(e){return ''}})();
- return `<div class="sk lw"><svg class="city" viewBox="0 0 400 100" preserveAspectRatio="none" style="z-index:1"><path d="M0 100V60h20V40h18v30h14V50h22v50h16V30h20v70h18V55h24V35h16v65h20V60h18V45h22v55h20V25h18v75h16V58h20v42z" fill="#050509"/></svg>${LOGOT(52)}
- <div class="lc"><h2>${t('Login to continue')}</h2><form id="lf"><label><b>*</b>${t('Email address')}</label><input id="le" type="email" placeholder="Enter your email address" value="${esc(r)}" autocomplete="username"><label><b>*</b>${t('Password')}</label><div class="pwr"><input id="lp" type="password" placeholder="Enter your secure password" autocomplete="current-password"><button type="button" id="eye" aria-label="Show password">👁</button></div><label class="ck"><input type="checkbox" id="lr" ${r?'checked':''}>${t('Remember me')}</label><div class="err" id="lerr"></div><button class="lb">${t('Login')}</button><a id="fp">${t('Forgot password?')}</a> <a onclick="scr='land';render()" style="float:right">← Home</a><a onclick="scr='signup';render()" style="display:block;text-align:center;margin-top:14px">New spa? Create an account</a></form><div class="lf">DK Global Tech © 2026 · <img src="${DKI}" alt=""> ${t('Powered by')} DK Global Tech</div></div></div>`}
-function render(){clearInterval(cT);document.documentElement.style.setProperty('--ac',D.accent);const L=$('lg');
- if(!cur){cm();$('nav').innerHTML='';$('main').innerHTML='';L.classList.add('on');L.innerHTML=scr==='login'?login():scr==='signup'?signup():landing();if(scr==='land')bindLanding();if(scr==='signup')bindSignup();
-  if(scr==='login'){$('eye').onclick=()=>{const i=$('lp');i.type=i.type==='password'?'text':'password'};$('fp').onclick=()=>{$('lerr').textContent='Ask your manager or DK Global Tech to reset your password.'};
-   $('lf').onsubmit=e=>{e.preventDefault();const em=$('le').value.trim().toLowerCase(),u=D.users.find(x=>x.email.toLowerCase()===em&&x.pw===$('lp').value);
-    try{$('lr').checked?localStorage.setItem('dkspa_rem',em):localStorage.removeItem('dkspa_rem')}catch(x){}
-    const pa=D.users.find(x=>x.role==='platform'&&!x.pw&&x.email.toLowerCase()===em),pv=$('lp').value;if(pa){if(pv.length<8){$('lerr').textContent='First login: type a NEW password of 8+ characters. It becomes your admin password.';return}if(!confirm('Set this as the platform admin password?'))return;pa.pw=pv;save();cur=pa;view='dash';lg('Admin password set');idle();render();welcome();return}if(!u){const q=D.reqs.find(x=>x.email===em&&x.pw===$('lp').value&&x.status!=='approved');$('lerr').textContent=q?(q.status==='rejected'?'This request was declined. Contact DK Global Tech.':'Your account is awaiting approval by DK Global Tech.'):'Wrong email or password.';return}cur=u;view='dash';lg('Login');idle();render();welcome()}}return}
- L.classList.remove('on');
- if(D.plan.status!=='active'&&cur.role!=='platform'){$('nav').innerHTML='';$('main').innerHTML=`<div class="pan"><h1>Subscription inactive</h1><p>Please contact DK Global Tech to reactivate ${esc(D.biz)}.</p><button class="btn" onclick="cur=null;scr='land';render()">${t('Sign out')}</button></div>`;return}
- const ok=a=>can(a)&&(!(a in D.mods)||D.mods[a]),tabs=ALL.filter(ok).map(a=>[a,t(NAMES[a])]);if(cur.role==='platform'){const pn=D.reqs.filter(x=>x.status==='pending').length;tabs.push(['plat',t('Platform')+(pn?' 🔴 '+pn:'')])}
- if(!tabs.some(x=>x[0]===view))view=tabs[0][0];
- $('nav').innerHTML=`<div class="logo">${LOGO(36)}<b>DK SPA POS<small>${esc(D.biz)}</small></b></div>`+tabs.map(x=>`<button class="${view===x[0]?'on':''}" onclick="view='${x[0]}';render()">${x[1]}</button>`).join('')+`<div class="ft"><span>${esc(cur.name)}</span><select onchange="D.lang=this.value;save();render()"><option value="en" ${D.lang==='en'?'selected':''}>English</option><option value="sw" ${D.lang==='sw'?'selected':''}>Kiswahili</option></select>${can('users')?`<input value="${esc(D.cur)}" title="${t('Currency')}" onchange="D.cur=this.value||'KES';save();render()">`:''}<button onclick="lg('Logout');cur=null;scr='land';render()">${t('Sign out')}</button>${PW}</div>`;
- $('main').innerHTML=(DEMO?'<div class="pan" style="border-color:var(--ac)"><b>DEMO mode</b> – view as: '+[['Manager',0],['Reception',1],['Staff',2]].map(x=>`<button class="btn s ${cur===D.users[x[1]]?'':'g'}" onclick="demoAs(${x[1]})">${x[0]}</button>`).join(' ')+' · sample data on this device only. <a href="#" onclick="exitDemo();return false">Exit demo</a> · <a href="#" onclick="localStorage.removeItem(K);location.reload();return false">Reset demo</a></div>':'')+V[view]();
- if($('cp')){const S=slides();let i=0;const f=()=>{$('cp').textContent=S[i];$('cd').innerHTML=S.map((_,j)=>`<i class="${j===i?'on':''}" onclick="ci(${j})"></i>`).join('')};window.ci=j=>{i=j;f()};f();cT=setInterval(()=>{i=(i+1)%S.length;f()},4000)}
+async function viewOf(ctx, d) { const o = JSON.parse(JSON.stringify(d)); strip(o); if (ctx.tid) { const m = await getB(''); const r = m && (m.d.tenants || []).find(x => x.id === ctx.tid); if (r) o.plan = Object.assign(o.plan || {}, { status: r.status, fee: r.fee, setup: r.setup, due: r.due, ver: !!r.ver }); }
+  maskMp(o); return o; }
+
+/* ---------- tenants ---------- */
+function newTenantData(q, userId) {
+  const mk = a => ({ id: uid(), name: a[0], price: a[1], dur: a[2], cat: a[3] }), ms = a => ({ id: uid(), name: a[0], role: a[1], model: a[2], base: a[3], comm: a[4] });
+  return { biz: q.spa, accent: '#e8731c', cur: 'KES', lang: 'en', seq: 0, log: [], plan: { fee: 0, setup: 0, due: '', status: 'active', note: '' }, mods: { inv: 1, tasks: 1, close: 1 },
+    mp: { env: 'sandbox', ck: '', cs: '', sc: '', till: '', pk: '', tt: 'CustomerPayBillOnline', cb: '', ar: 'DKSPAPOS', td: 'Payment', init: '', cred: '', res: '', to: '', conf: '', val: '' },
+    services: [['Haircut', 800, 30, 'Barber'], ['Beard trim', 400, 20, 'Barber'], ['Styling & blow-dry', 2000, 60, 'Salon'], ['Braiding', 2500, 120, 'Salon'], ['Facial', 2500, 45, 'Spa'], ['Swedish massage', 3000, 60, 'Spa']].map(mk),
+    staff: [['Brian', 'Barber', 'commission', 0, 40], ['Amina', 'Stylist', 'hybrid', 5000, 30], ['Grace', 'Therapist', 'commission', 0, 50]].map(ms),
+    clients: [], bookings: [], sales: [], expenses: [], products: [], tasks: [], closes: {}, otps: [], reqs: [], imgs: [], wa: '', kra: q.pin || '', logo: q.logo || '',
+    bd: { addr: q.loc || '', town: '', phone: q.phone || '', email: q.email, web: '', hrs: '', pay: '', vat: '0', terms: 'Services once rendered are non-refundable. Please keep this document as proof of payment.', foot: '' },
+    users: [{ id: userId, name: q.owner, email: q.email, role: 'manager', perms: ['dash', 'book', 'pos', 'cli', 'msg', 'svc', 'exp', 'inv', 'tasks', 'close', 'rep', 'mpesa', 'camp', 'web', 'adj', 'users', 'log'] }] };
 }
-render();
+async function createTenant(q, h, mc) {
+  const tid = uid() + uid(), u = uid();
+  if (!(await kcas('t:' + tid, null, { ver: 1, d: newTenantData(q, u) }))) throw new Error('create failed');
+  await kput('acct:' + q.email, { email: q.email, uid: u, tid, h, tv: 0, mc: mc ? 1 : 0, mfa: null });
+  await updB('', d => { d.tenants = d.tenants || []; d.tenants.push({ id: tid, spa: q.spa, owner: q.owner, email: q.email, phone: q.phone || '', status: 'active', fee: +q.fee || 0, setup: +q.setup || 0, due: q.due || '', created: new Date().toISOString().slice(0, 10) }); return d; });
+  return tid;
+}
+const emailFree = async e => !(await kget('acct:' + e)) && !(await kget('reqx:' + e));
+
+/* ---------- auth context ---------- */
+async function authed(req) {
+  const t = (req.headers.authorization || '').replace(/^Bearer /, ''), p = unsign(t); if (!p || p.k) return null;
+  const ac = await kget('acct:' + p.e); if (!ac || ac.tv !== p.tv) return null;
+  const row = await getB(ac.tid); if (!row) return null; const u = (row.d.users || []).find(x => x.id === ac.uid); if (!u || u.st === 'suspended' || u.st === 'locked') return null;
+  let suspended = false; if (ac.tid) { const m = await getB(''); const r = m && (m.d.tenants || []).find(x => x.id === ac.tid); suspended = !!(r && r.status !== 'active'); }
+  return { e: p.e, ac, tid: ac.tid, uid: ac.uid, role: u.role, row, suspended };
+}
+const issue = ac => sign({ e: ac.email, tv: ac.tv, exp: now() + 7 * 864e5 });
+// Trusted device: skips the 6-digit code for 30 days on a device that already passed it once. Dies on password change/reset, MFA reset, or log-out-all (tv changes).
+const otpMail = (name, otp) => `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #eee;border-radius:10px;overflow:hidden"><div style="background:#0b0b0b;padding:16px 20px"><b style="color:#fff;font-size:18px">DK <span style="color:#e8731c">SPA POS</span></b></div><div style="padding:20px"><p>Hello ${E(name)},</p><p>Use this code to reset your password. It expires in 10 minutes.</p><p style="font-size:30px;letter-spacing:6px;font-weight:bold">${otp}</p><p style="color:#666;font-size:13px">If you did not request this, ignore this email and tell your manager.</p></div><div style="background:#f6f6f6;padding:12px 20px;color:#888;font-size:12px">Powered by DK Global Tech · dkglobaltech.co.ke</div></div>`;
+const DEV_DAYS = 30;
+const devTok = ac => sign({ e: ac.email, tv: ac.tv, k: 'dev', exp: now() + DEV_DAYS * 864e5 });
+const devOk = (t, ac) => { const p = unsign(t); return !!(p && p.k === 'dev' && p.e === ac.email && p.tv === ac.tv); };
+const done = async (ctx, extra) => { const d = await viewOf(ctx, ctx.row.d); return { data: d, v: ctx.row.ver, uid: ctx.uid, role: ctx.role, tid: ctx.tid, mc: !!ctx.ac.mc, mfa: !!(ctx.ac.mfa && ctx.ac.mfa.on), sec: ((await kget('aud:' + (ctx.tid || 'master'))) || { l: [] }).l.slice(0, 50), ...extra }; };
+
+
+/* ---------- shared helpers for M-Pesa + public spa listing ---------- */
+const eat = () => new Date(now() + 3 * 3600e3);                       // Nairobi time (UTC+3)
+const todayEAT = () => eat().toISOString().slice(0, 10);
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? (+m[1]) * 60 + (+m[2]) : -1; };
+const ph254 = p => { let d = String(p || '').replace(/\D/g, ''); if (d[0] === '0') d = '254' + d.slice(1); else if (/^[17]\d{8}$/.test(d)) d = '254' + d; return d.length >= 11 && d.length <= 13 ? d : ''; };
+const httpsUrl = u => { u = String(u || '').trim(); return /^https:\/\/[^\s"'<>]{4,300}$/.test(u) ? u : ''; };
+const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
+
+/* ---------- M-Pesa Daraja (STK Push) ---------- */
+const DARAJA = env => env === 'production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
+const stamp = () => { const d = eat(), z = n => String(n).padStart(2, '0'); return '' + d.getUTCFullYear() + z(d.getUTCMonth() + 1) + z(d.getUTCDate()) + z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()); };
+async function dToken(c) {
+  const r = await fetch(DARAJA(c.env) + '/oauth/v1/generate?grant_type=client_credentials', { headers: { Authorization: 'Basic ' + Buffer.from(c.ck + ':' + c.cs).toString('base64') } });
+  if (!r.ok) throw new Error('daraja auth ' + r.status); const j = await r.json(); if (!j.access_token) throw new Error('daraja no token'); return j.access_token;
+}
+const mpMissing = c => !c || !c.ck || !c.cs || !c.sc || !c.pk || (c.tt === 'CustomerBuyGoodsOnline' && !c.till);
+
+/* ---------- actions ---------- */
+const A = {};
+A.ping = async () => { const m = await getB(''); return { ok: true, setup: !m, mail: !!process.env.RESEND_API_KEY }; };
+
+A.setup = async (b, req, ip) => {
+  const code = process.env.ADMIN_SETUP_CODE; if (!code) return [500, { err: 'ADMIN_SETUP_CODE is not set in Vercel environment variables.' }];
+  const rl = await rlCheck('setup:' + ip, 5, 15 * 60e3); if (rl.blocked) return [429, { err: 'Too many attempts. Try again later.', retryAfterSeconds: rl.retry }];
+  if (String(b.code || '') !== code) { await rlHit(rl); return [401, { err: 'Setup code is not correct.' }]; }
+  if (await getB('')) return [409, { err: 'The platform is already set up.' }];
+  const em = lc(b.email), bad = pwBad(b.pw); if (!em.includes('@')) return [400, { err: 'Enter a valid email.' }]; if (bad) return [400, { err: bad }];
+  const d = b.data && typeof b.data === 'object' ? b.data : {}; d.users = (d.users || []).filter(u => u.role === 'platform');
+  let pu = d.users[0]; if (!pu) { pu = { id: uid(), name: 'DK Global Tech (Platform admin)', role: 'platform', perms: [] }; d.users = [pu]; } pu.email = em;
+  d.tenants = d.tenants || []; d.reqs = d.reqs || [];
+  const T = b.tenants || {};
+  for (const id of Object.keys(T)) { const td = T[id]; if (!td || !Array.isArray(td.users)) continue; for (const u of td.users) { if (u.pw && u.email && !(await kget('acct:' + lc(u.email)))) await kput('acct:' + lc(u.email), { email: lc(u.email), uid: u.id, tid: id, h: await hashPw(u.pw), tv: 0, mc: u.mc ? 1 : 0, mfa: null }); } strip(td); await kput('t:' + id, { ver: 1, d: td }); }
+  for (const r of d.reqs) if (r.pw) { await kput('req:' + r.id, { h: await hashPw(r.pw) }); await kput('reqx:' + lc(r.email), { id: r.id }); }
+  strip(d); await kput('acct:' + em, { email: em, uid: pu.id, tid: '', h: await hashPw(b.pw), tv: 0, mc: 0, mfa: null });
+  await kput('master', { ver: 1, d }); return { ok: true };
+};
+
+A.login = async (b, req, ip) => {
+  const em = lc(b.email), pw = String(b.pw || ''), a = await rlCheck('a:' + em + '|' + ip, 5, 15 * 60e3), p = await rlCheck('ip:' + ip, 20, 15 * 60e3);
+  if (a.blocked || p.blocked) { const r = Math.max(a.retry, p.retry); return [429, { err: 'Too many login attempts. Please try again later.', retryAfterSeconds: r }, { 'Retry-After': r }]; }
+  const ac = await kget('acct:' + em), ok = ac ? await checkPw(pw, ac.h) : (await checkPw(pw, 's1$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='), false);
+  if (!ok) {
+    await rlHit(a); await rlHit(p);
+    const rx = await kget('reqx:' + em); if (rx) { const r = await kget('req:' + rx.id), m = await getB(''), q = m && (m.d.reqs || []).find(x => x.id === rx.id); if (r && q && await checkPw(pw, r.h)) return [403, { err: q.status === 'rejected' ? 'This request was declined. Contact DK Global Tech.' : 'Your account is awaiting approval by DK Global Tech.' }]; }
+    await audit(ac && ac.tid, em, 'Failed login'); return [401, { err: 'Wrong email or password.', attemptsLeft: Math.max(0, a.left - 1) }];
+  }
+  const row = await getB(ac.tid); const u = row && (row.d.users || []).find(x => x.id === ac.uid);
+  if (!u) return [401, { err: 'Wrong email or password.' }];
+  if (u.st === 'suspended') return [403, { err: 'Your account is suspended. Please contact your manager.' }];
+  if (u.st === 'locked') return [403, { err: 'Your account is locked. Ask your manager to unlock you.' }];
+  await rlClear(a);
+  if (ac.mfa && ac.mfa.on) {
+    if (b.dev && devOk(b.dev, ac)) { await audit(ac.tid, em, 'Login (trusted device)'); return { token: issue(ac), dev: devTok(ac) }; }
+    return { mfa: true, ticket: sign({ e: em, k: 'mfa', exp: now() + 5 * 60e3 }) };
+  }
+  await audit(ac.tid, em, 'Login'); return { token: issue(ac) };
+};
+A.mfa = async (b, req, ip) => {
+  const t = unsign(b.ticket); if (!t || t.k !== 'mfa') return [401, { err: 'Please log in again.' }];
+  const r = await rlCheck('m:' + t.e + '|' + ip, 5, 15 * 60e3); if (r.blocked) return [429, { err: 'Too many wrong codes. Try again later.', retryAfterSeconds: r.retry }, { 'Retry-After': r.retry }];
+  const ac = await kget('acct:' + t.e); if (!ac || !ac.mfa) return [401, { err: 'Please log in again.' }];
+  const code = String(b.code || '').replace(/\s/g, ''); let ok = totpOk(ac.mfa.secret, code);
+  if (!ok && ac.mfa.rec) { const h = sha(code.toLowerCase()), i = ac.mfa.rec.indexOf(h); if (i >= 0) { ac.mfa.rec.splice(i, 1); await kput('acct:' + t.e, ac); ok = true; } }
+  if (!ok) { await rlHit(r); await audit(ac.tid, t.e, 'Wrong MFA code'); return [401, { err: 'Wrong code.', attemptsLeft: Math.max(0, r.left - 1) }]; }
+  await rlClear(r); await audit(ac.tid, t.e, 'Login (MFA)'); return b.trust ? { token: issue(ac), dev: devTok(ac) } : { token: issue(ac) };
+};
+
+A.signup = async (b, req, ip) => {
+  const rl = await rlCheck('su:' + ip, 5, 3600e3); if (rl.blocked) return [429, { err: 'Too many sign-ups from this network. Try again later.', retryAfterSeconds: rl.retry }];
+  await rlHit(rl); const em = lc(b.email), bad = pwBad(b.pw);
+  if (!b.spa || !b.owner || !em.includes('@') || String(b.phone || '').length < 9) return [400, { err: 'Fill every required field.' }]; if (bad) return [400, { err: bad }];
+  if (String(b.logo || '').length > 200000) return [400, { err: 'Logo is too large.' }];
+  if (!(await emailFree(em))) return [409, { err: 'That email is already registered.' }];
+  if (!(await getB(''))) return [503, { err: 'The platform has not been set up yet.' }];
+  const id = uid(), q = { id, spa: String(b.spa).slice(0, 80), owner: String(b.owner).slice(0, 80), email: em, phone: String(b.phone).slice(0, 20), loc: String(b.loc || '').slice(0, 120), pin: String(b.pin || '').slice(0, 12), logo: b.logo || '', status: 'pending', agr: '', date: new Date().toISOString().slice(0, 10) };
+  await kput('req:' + id, { h: await hashPw(b.pw) }); await kput('reqx:' + em, { id });
+  await updB('', d => { d.reqs = d.reqs || []; d.reqs.push(q); d.notifs = d.notifs || []; d.notifs.unshift({ id: uid(), type: 'new_signup', title: 'New client account request', message: `${q.owner} (${q.spa}) has created an account.`, data: { owner: q.owner, spa: q.spa, phone: q.phone, email: q.email }, read: false, t: new Date().toISOString() }); d.notifs.length = Math.min(d.notifs.length, 100); return d; });
+  await mail(process.env.OWNER_EMAIL, 'New client account request – DK SPA POS', `<h3>New account request</h3><p><b>Name:</b> ${E(q.owner)}</p><p><b>Business:</b> ${E(q.spa)}</p><p><b>Phone:</b> ${E(q.phone)}</p><p><b>Email:</b> ${E(q.email)}</p><p><b>Time:</b> ${new Date().toISOString()}</p><p>Log in to approve or reject.</p>`);
+  return { ok: true };
+};
+
+A.otpReq = async (b, req, ip) => {
+  const rl = await rlCheck('otp:' + ip, 5, 3600e3); if (rl.blocked) return [429, { err: 'Too many requests. Try again later.', retryAfterSeconds: rl.retry }]; await rlHit(rl);
+  const em = lc(b.email), ac = await kget('acct:' + em);
+  if (ac && ac.tid) { const row = await getB(ac.tid), u = row && (row.d.users || []).find(x => x.id === ac.uid); if (u && u.role !== 'manager' && u.role !== 'platform' && u.st !== 'suspended') { const otp = String(100000 + crypto.randomInt(900000)); await updB(ac.tid, d => { d.otps = (d.otps || []).filter(x => x.uid !== u.id || x.status !== 'open'); d.otps.push({ id: uid(), uid: u.id, name: u.name, email: u.email, otp, exp: now() + 6e5, tries: 0, status: 'open' }); return d; }); await mail(u.email, 'DK SPA POS: your password reset code', otpMail(u.name, otp)); } }
+  return { ok: true };
+};
+A.otpUse = async (b, req, ip) => {
+  const em = lc(b.email), rl = await rlCheck('otpu:' + em + '|' + ip, 5, 15 * 60e3); if (rl.blocked) return [429, { err: 'Too many attempts. Try again later.', retryAfterSeconds: rl.retry }];
+  const bad = pwBad(b.pw); if (bad) return [400, { err: bad }]; const ac = await kget('acct:' + em); let good = false, msg = 'That code is not valid or has expired. Request a new one.';
+  if (ac && ac.tid) await updB(ac.tid, d => { const o = (d.otps || []).find(x => x.uid === ac.uid && x.status === 'open'); if (!o || o.exp < now()) return d; if (String(b.code || '').trim() !== o.otp) { o.tries++; if (o.tries >= 3) o.status = 'used'; msg = o.tries >= 3 ? 'Too many wrong codes. Request a new one.' : 'Wrong code.'; return d; } o.status = 'used'; good = true; return d; });
+  if (!good) { await rlHit(rl); return [400, { err: msg }]; }
+  ac.h = await hashPw(b.pw); ac.tv++; ac.mc = 0; await kput('acct:' + em, ac); await rlClear(rl); await audit(ac.tid, em, 'Password reset with OTP'); return { ok: true };
+};
+A.recover = async (b, req, ip) => {
+  const code = process.env.ADMIN_SETUP_CODE, rl = await rlCheck('rec:' + ip, 5, 3600e3); if (rl.blocked) return [429, { err: 'Too many attempts. Try again later.', retryAfterSeconds: rl.retry }];
+  const em = lc(b.email), ac = await kget('acct:' + em), bad = pwBad(b.pw);
+  if (!code || !ac || ac.tid !== '' || String(b.code || '') !== code) { await rlHit(rl); return [401, { err: 'The email or setup code is not correct.' }]; } if (bad) return [400, { err: bad }];
+  ac.h = await hashPw(b.pw); ac.tv++; ac.mfa = null; ac.mc = 0; await kput('acct:' + em, ac); await audit('', em, 'Admin password reset (setup code)'); return { ok: true };
+};
+
+/* ----- token required ----- */
+A.load = async (b, ctx) => done(ctx);
+A.poll = async (b, ctx) => { const o = { v: ctx.row.ver, suspended: ctx.suspended }; if (ctx.role === 'platform') { const n = ctx.row.d.notifs || []; o.unread = n.filter(x => !x.read).length; o.pend = (ctx.row.d.reqs || []).filter(x => x.status === 'pending').length; o.latest = n.filter(x => !x.read).slice(0, 3); } return o; };
+A.save = async (b, ctx) => {
+  if (ctx.suspended && ctx.role !== 'platform') return [403, { err: 'suspended' }];
+  if (!b.data || typeof b.data !== 'object' || JSON.stringify(b.data).length > 4e6) return [400, { err: 'Bad or too large data.' }];
+  for (let i = 0; i < 5; i++) {
+    const row = await getB(ctx.tid); if (!row) return [404, { err: 'No data.' }]; const conflict = b.base !== row.ver, M = applyRules(ctx.role, row.d, b.data, conflict);
+    if (await kcas(bk(ctx.tid), row.ver, { ver: row.ver + 1, d: M })) return { v: row.ver + 1, merged: conflict, data: conflict ? await viewOf(ctx, M) : undefined };
+  }
+  return [409, { err: 'Busy, try again.' }];
+};
+A.viewAll = async (b, ctx) => { if (ctx.role !== 'platform') return [403, { err: 'Not allowed.' }]; const o = {}; for (const r of (ctx.row.d.tenants || [])) { const t = await getB(r.id); if (t) o[r.id] = maskMp(strip(JSON.parse(JSON.stringify(t.d)))); } return { tenants: o }; };
+A.mkT = async (b, ctx) => {
+  if (ctx.role !== 'platform') return [403, { err: 'Not allowed.' }]; const em = lc(b.email), bad = pwBad(b.pw); if (!b.spa || !b.owner || !em.includes('@')) return [400, { err: 'Enter the spa, owner and a valid email.' }]; if (bad) return [400, { err: bad }];
+  if (!(await emailFree(em))) return [409, { err: 'That email is already used.' }];
+  const tid = await createTenant({ spa: b.spa, owner: b.owner, email: em, phone: b.phone, fee: b.fee, setup: b.setup, due: b.due }, await hashPw(b.pw), b.mc !== 0); await audit('', ctx.e, 'Client created: ' + b.spa); return { tid };
+};
+A.approve = async (b, ctx) => {
+  if (ctx.role !== 'platform') return [403, { err: 'Not allowed.' }]; const q = (ctx.row.d.reqs || []).find(x => x.id === b.id); if (!q) return [404, { err: 'Request not found.' }]; if (q.status === 'approved') return [409, { err: 'Already approved.' }]; if (q.agr !== 'signed') return [400, { err: 'Share the agreement and mark it signed first.' }];
+  const r = await kget('req:' + q.id); if (!r) return [404, { err: 'Request password missing.' }]; const em = lc(q.email); if (await kget('acct:' + em)) return [409, { err: 'That email is already used.' }];
+  const p = await getB(''), pl = (p.d.plan) || {}; const tid = await createTenant({ ...q, fee: pl.fee, setup: pl.setup, due: pl.due }, r.h, false);
+  await updB('', d => { const x = (d.reqs || []).find(y => y.id === q.id); if (x) { x.status = 'approved'; x.tid = tid; } return d; }); await kdel('req:' + q.id); await kdel('reqx:' + em); await audit('', ctx.e, 'Approved: ' + q.spa); return { tid };
+};
+A.reject = async (b, ctx) => { if (ctx.role !== 'platform') return [403, { err: 'Not allowed.' }]; await updB('', d => { const x = (d.reqs || []).find(y => y.id === b.id); if (x) x.status = 'rejected'; return d; }); await audit('', ctx.e, 'Rejected request'); return { ok: true }; };
+A.notifRead = async (b, ctx) => { if (ctx.role !== 'platform') return [403, { err: 'Not allowed.' }]; await updB('', d => { (d.notifs || []).forEach(n => n.read = true); return d; }); return { ok: true }; };
+A.credSet = async (b, ctx) => {
+  const em = lc(b.email), old = lc(b.oldEmail || b.email), pf = ctx.role === 'platform', mg = ctx.role === 'manager'; if (!pf && !mg) return [403, { err: 'Not allowed.' }];
+  let ac = await kget('acct:' + old); const tid = pf ? (b.tid || (ac && ac.tid) || '') : ctx.tid;
+  if (ac && (ac.tid === '' || (!pf && ac.tid !== ctx.tid))) return [403, { err: 'Not allowed.' }];
+  if (!ac) { if (!tid) return [400, { err: 'Missing spa.' }]; if (!b.uid || !b.pw) return [400, { err: 'Enter a password.' }]; if (!(await emailFree(em))) return [409, { err: 'That email is already used.' }]; ac = { email: em, uid: b.uid, tid, h: '', tv: 0, mc: 0, mfa: null }; }
+  else if (em !== old) { if (!(await emailFree(em))) return [409, { err: 'That email is already used.' }]; await kdel('acct:' + old); ac.email = em; }
+  if (b.pw) { const bad = pwBad(b.pw); if (bad) return [400, { err: bad }]; ac.h = await hashPw(b.pw); ac.tv++; ac.mc = b.mc ? 1 : 0; }
+  if (b.mfaReset) { ac.mfa = null; ac.tv++; }
+  await kput('acct:' + em, ac); await audit(ac.tid, ctx.e, 'Credentials updated for ' + em); return { ok: true };
+};
+A.credDel = async (b, ctx) => { const em = lc(b.email), ac = await kget('acct:' + em); if (ac && ac.tid && (ctx.role === 'platform' || (ctx.role === 'manager' && ac.tid === ctx.tid))) { await kdel('acct:' + em); await audit(ac.tid, ctx.e, 'Account removed ' + em); } return { ok: true }; };
+A.chpw = async (b, ctx) => {
+  const ac = ctx.ac, bad = pwBad(b.n); if (bad) return [400, { err: bad }];
+  if (!b.forced || !ac.mc) { const rl = await rlCheck('cp:' + ctx.e, 5, 15 * 60e3); if (rl.blocked) return [429, { err: 'Too many attempts.', retryAfterSeconds: rl.retry }]; if (!(await checkPw(String(b.o || ''), ac.h))) { await rlHit(rl); return [400, { err: 'Current password is not correct.' }]; } }
+  if (await checkPw(b.n, ac.h)) return [400, { err: 'Choose a different password.' }];
+  ac.h = await hashPw(b.n); ac.tv++; ac.mc = 0; await kput('acct:' + ctx.e, ac); await audit(ac.tid, ctx.e, 'Password changed'); await mail(ctx.e, 'Your DK SPA POS password was changed', '<p>Your password was just changed. If this was not you, contact DK Global Tech immediately.</p>'); return { token: issue(ac) };
+};
+A.mfaEnrol = async (b, ctx) => { const ac = ctx.ac; if (ac.mfa && ac.mfa.on) return [409, { err: 'Already enabled.' }]; const sec = b32enc(crypto.randomBytes(20)); ac.mfa = { on: false, secret: sec, rec: [] }; await kput('acct:' + ctx.e, ac); return { secret: sec, uri: `otpauth://totp/DK%20SPA%20POS:${enc(ctx.e)}?secret=${sec}&issuer=DK%20SPA%20POS` }; };
+A.mfaOn = async (b, ctx) => { const ac = ctx.ac; if (!ac.mfa || !ac.mfa.secret) return [400, { err: 'Start again.' }]; if (!totpOk(ac.mfa.secret, b.code)) return [400, { err: 'Wrong code. Check the time on your phone.' }]; const codes = Array.from({ length: 8 }, () => crypto.randomBytes(5).toString('hex')); ac.mfa.on = true; ac.mfa.rec = codes.map(sha); await kput('acct:' + ctx.e, ac); await audit(ac.tid, ctx.e, 'MFA turned on'); await mail(ctx.e, 'Two-step login turned on', '<p>Two-step login was turned on for your DK SPA POS account.</p>'); return { codes }; };
+A.mfaOff = async (b, ctx) => { if (ctx.role === 'platform') return [403, { err: 'The platform owner must keep two-step login on.' }]; const ac = ctx.ac; if (!(await checkPw(String(b.pw || ''), ac.h))) return [400, { err: 'Password is not correct.' }]; ac.mfa = null; await kput('acct:' + ctx.e, ac); await audit(ac.tid, ctx.e, 'MFA turned off'); await mail(ctx.e, 'Two-step login turned off', '<p>Two-step login was turned off for your DK SPA POS account.</p>'); return { ok: true }; };
+A.logoutAll = async (b, ctx) => { ctx.ac.tv++; await kput('acct:' + ctx.e, ctx.ac); return { ok: true }; };
+
+
+/* ----- M-Pesa: send the payment prompt, then watch for the result ----- */
+A.stk = async (b, ctx, ip, req) => {
+  if (!ctx.tid) return [403, { err: 'Open a spa account to take payments.' }];
+  if (ctx.suspended) return [403, { err: 'This account is suspended.' }];
+  const u = (ctx.row.d.users || []).find(x => x.id === ctx.uid) || {};
+  if (!(ctx.role === 'manager' || (u.perms || []).includes('mpesa') || (u.perms || []).includes('pos'))) return [403, { err: 'You do not have the right to take payments.' }];
+  const c = openMp(ctx.row.d.mp); if (mpMissing(c)) return [400, { err: 'Daraja settings are incomplete. The manager must finish them in M-Pesa > Edit Daraja settings.' }];
+  if (c.env === 'production' && c.sc === '174379') return [400, { err: 'Sandbox test shortcode 174379 cannot be used in Production. Enter your own Paybill or Till.' }];
+  const phone = ph254(b.phone), amount = Math.round(+b.amount);
+  if (!/^254[17]\d{8}$/.test(phone)) return [400, { err: 'Enter a valid Safaricom number.' }];
+  if (!(amount >= 1 && amount <= 250000)) return [400, { err: 'Amount must be between 1 and 250,000.' }];
+  const rl = await rlCheck('stk:' + ctx.tid, 15, 10 * 60e3); if (rl.blocked) return [429, { err: 'Too many payment prompts. Wait a few minutes.', retryAfterSeconds: rl.retry }];
+  await rlHit(rl);
+  const id = uid(), host = req.headers['x-forwarded-host'] || req.headers.host || '';
+  const cbTok = sign({ k: 'cb', t: ctx.tid, i: id, exp: now() + 3 * 3600e3 }), cbUrl = `https://${host}/api/s?cb=${cbTok}`;
+  const ts = stamp(); let j;
+  try {
+    const tok = await dToken(c);
+    const r = await fetch(DARAJA(c.env) + '/mpesa/stkpush/v1/processrequest', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ BusinessShortCode: c.sc, Password: Buffer.from(c.sc + c.pk + ts).toString('base64'), Timestamp: ts, TransactionType: c.tt || 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: c.tt === 'CustomerBuyGoodsOnline' ? c.till : c.sc, PhoneNumber: phone, CallBackURL: cbUrl, AccountReference: clip(b.ref || c.ar || 'DKSPAPOS', 12) || 'DKSPAPOS', TransactionDesc: clip(c.td || 'Payment', 13) || 'Payment' }) });
+    j = await r.json().catch(() => ({}));
+  } catch (e) { console.error('stk', e.message); return [502, { err: 'Could not reach Safaricom. Check the Daraja keys and try again.' }]; }
+  if (String(j.ResponseCode) !== '0') return [502, { err: clip(j.errorMessage || j.CustomerMessage || j.ResponseDescription || 'Safaricom did not accept the request. Check the Daraja settings.', 160) }];
+  await kput('mp:' + id, { id, tid: ctx.tid, st: 'pending', phone, amount, ref: clip(b.ref, 30), cid: j.CheckoutRequestID, mid: j.MerchantRequestID, at: now(), by: ctx.e });
+  await audit(ctx.tid, ctx.e, `STK prompt sent: KES ${amount} to ${phone.slice(0, 6)}***${phone.slice(-2)}`);
+  return { id };
+};
+A.stkStatus = async (b, ctx) => {
+  const rec = await kget('mp:' + clip(b.id, 20)); if (!rec || rec.tid !== ctx.tid) return [404, { err: 'Payment not found.' }];
+  if (rec.st === 'pending' && now() - rec.at > 25e3 && now() - (rec.lq || 0) > 8e3) { // callback is late: ask Safaricom directly
+    rec.lq = now(); const c = openMp(ctx.row.d.mp);
+    try {
+      const ts = stamp(), tok = await dToken(c);
+      const r = await fetch(DARAJA(c.env) + '/mpesa/stkpushquery/v1/query', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ BusinessShortCode: c.sc, Password: Buffer.from(c.sc + c.pk + ts).toString('base64'), Timestamp: ts, CheckoutRequestID: rec.cid }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ResultCode !== undefined && j.ResultCode !== null && j.ResultCode !== '') { if (String(j.ResultCode) === '0') { rec.st = 'paid'; rec.rc = rec.rc || ''; } else { rec.st = 'failed'; rec.err = clip(j.ResultDesc || 'Payment was not completed.', 120); } }
+    } catch (e) { }
+    await kput('mp:' + rec.id, rec);
+  }
+  return { st: rec.st, rc: rec.rc || '', err: rec.err || '', amount: rec.amount };
+};
+
+/* ----- Public: list of spas, and online booking ----- */
+let SPC = { t: 0, v: null };
+const isReady = pub => !!(pub && pub.ready && +pub.until > now());
+async function listedSpas() {
+  if (SPC.v && now() - SPC.t < 20e3) return SPC.v;
+  const m = await getB(''), out = [];
+  for (const tr of ((m && m.d.tenants) || [])) {
+    if (tr.status !== 'active' || !tr.ver) continue;
+    const row = await getB(tr.id); if (!row || !row.d.pub || !row.d.pub.on) continue;
+    const d = row.d, pub = d.pub, bd = d.bd || {}, wa = ph254(d.wa || bd.phone || '');
+    out.push({
+      id: tr.id, name: clip(d.biz || tr.spa, 80), place: clip([bd.addr, bd.town].filter(Boolean).join(', '), 140), hrs: clip(bd.hrs, 60), wa, cur: clip(d.cur || 'KES', 4),
+      ready: isReady(pub), until: isReady(pub) ? Math.min(+pub.until, now() + 8 * 3600e3) : 0,
+      styles: (pub.styles || []).slice(0, 8).map(x => ({ n: clip(x.n, 60), p: Math.max(0, Math.round(+x.p || 0)), i: httpsUrl(x.i) })).filter(x => x.n),
+      services: (d.services || []).slice(0, 20).map(x => ({ id: x.id, n: clip(x.name, 60), p: Math.round(+x.price || 0), d: +x.dur || 30 }))
+    });
+  }
+  out.sort((a, b) => (b.ready - a.ready) || a.name.localeCompare(b.name));
+  SPC = { t: now(), v: out }; return out;
+}
+A.spas = async (b, req, ip) => {
+  const rl = await rlCheck('sp:' + ip, 120, 3600e3); if (rl.blocked) return [429, { err: 'Please wait a little and try again.', retryAfterSeconds: rl.retry }];
+  await rlHit(rl); return { spas: await listedSpas() };
+};
+A.book = async (b, req, ip) => {
+  const rl = await rlCheck('bk:' + ip, 10, 3600e3); if (rl.blocked) return [429, { err: 'Too many booking requests from this network. Try again later.', retryAfterSeconds: rl.retry }];
+  const name = clip(b.name, 60), phone = clip(b.phone, 20), ph = ph254(phone), date = String(b.date || ''), time = String(b.time || ''), tid = clip(b.tid, 40);
+  if (name.length < 2 || !ph) return [400, { err: 'Enter your name and a valid phone number.' }];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < todayEAT() || date > new Date(now() + 3 * 3600e3 + 90 * 864e5).toISOString().slice(0, 10)) return [400, { err: 'Pick a date from today up to 90 days ahead.' }];
+  if (toMin(time) < 0 || toMin(time) > 1439) return [400, { err: 'Pick a valid time.' }];
+  const m = await getB(''), tr = m && (m.d.tenants || []).find(x => x.id === tid);
+  if (!tr || tr.status !== 'active' || !tr.ver) return [404, { err: 'This spa is not taking online bookings.' }];
+  await rlHit(rl);
+  for (let i = 0; i < 5; i++) {
+    const row = await getB(tid); if (!row || !row.d.pub || !row.d.pub.on) return [404, { err: 'This spa is not taking online bookings.' }];
+    const d = JSON.parse(JSON.stringify(row.d)); d.bookings = d.bookings || []; d.clients = d.clients || []; d.log = d.log || [];
+    const svc = (d.services || []).find(x => x.id === b.svc) || (d.services || [])[0]; if (!svc || !(d.staff || []).length) return [409, { err: 'This spa has not finished setting up.' }];
+    if (d.bookings.filter(x => x.pub && x.status === 'booked').length >= 100) return [429, { err: 'This spa has many pending requests. Please call them.' }];
+    if (d.bookings.some(x => x.pub && x.status === 'booked' && x.date === date && x.time === time && ph254((d.clients.find(c => c.id === x.cl) || {}).phone) === ph)) return { ok: true, dup: true, spa: clip(d.biz, 80) };
+    const s0 = toMin(time), e0 = s0 + (+svc.dur || 30), dur = bk2 => ((d.services || []).find(x => x.id === bk2.svc) || {}).dur || 30;
+    const fr = d.staff.find(x => !d.bookings.some(k => k.status !== 'cancelled' && k.st === x.id && k.date === date && s0 < toMin(k.time) + dur(k) && toMin(k.time) < e0));
+    if (!fr) return [409, { err: 'That time is fully booked. Please pick another time.' }];
+    let cl = d.clients.find(x => x.phone && ph254(x.phone) === ph); if (!cl) { cl = { id: uid(), name, phone, notes: '' }; d.clients.push(cl); }
+    const style = clip(b.style, 60), note = clip(b.note, 120);
+    d.bookings.push({ id: uid(), cl: cl.id, svc: svc.id, st: fr.id, date, time, status: 'booked', src: 'online', pub: 1, note: [style && 'Style: ' + style, note].filter(Boolean).join(' · ') });
+    d.log.unshift({ t: eat().toISOString().replace('T', ' ').slice(0, 19), d: todayEAT(), u: 'Online client', a: `Booking (online): ${name}` }); d.log.length = Math.min(d.log.length, 3000);
+    if (await kcas(bk(tid), row.ver, { ver: row.ver + 1, d })) {
+      await mail(tr.email, 'New online booking – ' + d.biz, `<p><b>${E(name)}</b> (${E(phone)}) asked to book <b>${E(svc.name)}</b> on ${E(date)} at ${E(time)}.</p><p>It is in your Bookings list.</p>`);
+      return { ok: true, spa: clip(d.biz, 80), wa: ph254(d.wa || (d.bd || {}).phone || ''), svc: clip(svc.name, 60) };
+    }
+  }
+  return [409, { err: 'Busy, please try again.' }];
+};
+
+/* ----- Safaricom calls this when the customer pays or cancels ----- */
+async function mpesaCallback(req, res) {
+  const ok = () => res.status(200).json({ ResultCode: 0, ResultDesc: 'Accepted' });
+  try {
+    const p = unsign(String(req.query.cb || '')); if (!p || p.k !== 'cb') return ok();
+    let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
+    const cb = b && b.Body && b.Body.stkCallback; const rec = await kget('mp:' + p.i);
+    if (!cb || !rec || rec.tid !== p.t || rec.cid !== cb.CheckoutRequestID) return ok();
+    if (String(cb.ResultCode) === '0') {
+      const it = {}; ((cb.CallbackMetadata || {}).Item || []).forEach(x => { it[x.Name] = x.Value; });
+      rec.st = 'paid'; rec.rc = clip(it.MpesaReceiptNumber, 20); rec.paid = +it.Amount || rec.amount; await kput('mp:' + rec.id, rec); await audit(rec.tid, 'M-Pesa', `Payment received: KES ${rec.paid} (${rec.rc})`);
+    } else if (rec.st === 'pending') { rec.st = 'failed'; rec.err = clip(cb.ResultDesc || 'Payment was not completed.', 120); await kput('mp:' + rec.id, rec); }
+  } catch (e) { console.error('cb', e.message); }
+  return ok();
+}
+
+const PUBLIC = new Set(['ping', 'setup', 'login', 'mfa', 'signup', 'otpReq', 'otpUse', 'recover', 'spas', 'book']);
+module.exports = async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.query && req.query.cb) return mpesaCallback(req, res);
+  const out = (c, o, h) => { if (h) for (const k in h) res.setHeader(k, h[k]); res.status(c).json(o); };
+  try {
+    if (req.method === 'GET') { const cfg = !!(SB() && KEY()); let table = false, done = false; if (cfg) { try { await kget('ping'); table = true; done = !!(await getB('')); } catch (e) { } } return out(200, { ok: true, service: 'DK SPA POS API', supabaseKeys: cfg, kvTableReachable: table, adminSetupCode: !!process.env.ADMIN_SETUP_CODE, platformSetupDone: done, emailAlerts: !!process.env.RESEND_API_KEY }); }
+    if (req.method !== 'POST') return out(405, { err: 'POST or GET only' });
+    if (!SB() || !KEY()) return out(500, { err: 'Server is not configured (Supabase environment variables missing).' });
+    let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } } b = b || {};
+    const fn = A[b.a]; if (!fn) return out(400, { err: 'Unknown action' });
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+    let r; if (PUBLIC.has(b.a)) r = await fn(b, req, ip); else { const ctx = await authed(req); if (!ctx) return out(401, { err: 'Please log in again.' }); if (ctx.ac.mc && !['chpw', 'load', 'poll'].includes(b.a)) return out(403, { err: 'Choose a new password first.' }); r = await fn(b, ctx, ip, req); }
+    if (Array.isArray(r)) return out(r[0], r[1], r[2]); return out(200, r);
+  } catch (e) { console.error(e); return out(500, { err: 'Server error. Please try again.' }); }
+};
